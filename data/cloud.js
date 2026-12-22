@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// What an open cloud for organisations needs, and how far the bricks above cover it. The list is a proposal, not a
+// decision; `none` means that no falkOSS project covers it.
+STACK.cloud([
+  { area: "People and access", needs: [
+    { need: "One login for everything", by: ["identity", "oidc", "passkeys"], state: "built" },
+    { need: "Join the organisation's directory", by: ["saml", "scim", "ldap"], state: "built" },
+    { need: "EU identity wallet", by: ["credentials"], state: "partial", note: "not yet tested with real state wallets" },
+    { need: "Fine-grained rights", by: ["access"], state: "partial", note: "built, no program uses it yet" },
+  ] },
+  { area: "Working together", needs: [
+    { need: "Email", by: ["mail"], state: "built" },
+    { need: "Calendars and contacts", by: ["groupware"], state: "built" },
+    { need: "Tasks", by: ["tasks"], state: "planned" },
+    { need: "Files", by: ["storage"], state: "built" },
+    { need: "Video meetings", by: ["modules"], state: "built", note: "through Jitsi, not a project of ours" },
+    { need: "Editing office documents together", by: ["office"], state: "planned", note: "with an outside editor" },
+    { need: "Chat", by: [], state: "none" },
+  ] },
+  { area: "Records and business", needs: [
+    { need: "Moving in from another provider", by: ["migration"], state: "planned" },
+    { need: "Document archive", by: ["documents"], state: "built" },
+    { need: "Legally valid signatures", by: ["pades", "approvals"], state: "planned" },
+    { need: "Accounting", by: ["books", "accounting-model"], state: "partial", note: "a preview; not for real tax returns yet" },
+    { need: "Electronic invoices", by: ["en16931", "xrechnung", "zugferd"], state: "built" },
+    { need: "Addresses and maps", by: ["geocoding", "map"], state: "partial", note: "early; Germany only" },
+  ] },
+  { area: "Building software", needs: [
+    { need: "Source code and reviews", by: ["forge"], state: "partial", note: "no release yet" },
+    { need: "Automatic builds", by: ["ci", "runners"], state: "partial" },
+    { need: "Approved deployments", by: ["deployments"], state: "partial" },
+    { need: "Virtual machines and networks", by: [], state: "none", note: "comes from the hosting provider" },
+  ] },
+  { area: "Security and law", needs: [
+    { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
+    { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes; librotenado not yet" },
+    { need: "Evidence that lasts", by: ["evidence", "timestamps"], state: "partial" },
+    { need: "Export, erasure, retention", by: ["privacy"], state: "partial" },
+    { need: "Independent security audit", by: [], state: "planned", note: "kernoid says so itself: none yet" },
+  ] },
+  { area: "Running it", needs: [
+    { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
+    { need: "Monitoring", by: ["metrics", "otel"], state: "built", note: "the data; dashboards come from others" },
+    { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
+    { need: "Backup", by: [], state: "none", note: "with the tools of PostgreSQL and S3" },
+  ] },
+]);

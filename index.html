@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>falkOSS stack – the building blocks of an open cloud</title>
+  <meta name="description" content="A map of the technologies falkOSS projects are built from: every protocol, format and algorithm explained, from mail and identity down to SHA-256.">
+  <meta name="theme-color" content="#0B0D10">
+  <link rel="canonical" href="https://stack.falkoss.org/">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="https://falkoss.org" target="_blank" rel="noopener" aria-label="falkOSS"><img src="assets/falkoss-lockup-on-dark.svg" alt="falkOSS" height="26"></a>
+    <h1>stack</h1>
+    <nav class="views" aria-label="Views">
+      <button type="button" data-view="map">map</button>
+      <button type="button" data-view="apart">take apart</button>
+      <button type="button" data-view="cloud">open cloud</button>
+    </nav>
+    <label class="search"><span class="hidden">Search</span>
+      <input id="search" type="search" placeholder="Search: IMAP, 9051, encryption …" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+  </header>
+
+  <div class="time" role="group" aria-label="Roadmap">
+    <div class="track">
+      <input id="quarter" type="range" min="0" max="5" step="1" value="0" aria-label="Quarter">
+      <div class="stops" id="stops"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="body">
+    <main id="stage">
+      <noscript><p class="plain">The map is drawn by a script from the files in <code>data/</code>. Without JavaScript there is nothing to see here.</p></noscript>
+    </main>
+    <aside id="panel" aria-label="Explanation" tabindex="-1"></aside>
+  </div>
+
+  <footer>
+    <span>© 2026 falkOSS – Falcon Lake Open Source Software gUG (haftungsbeschränkt) i. G.</span>
+    <span><a href="https://github.com/falkoss/stack" target="_blank" rel="noopener">source</a> · <a href="https://falkoss.org/impressum.html" target="_blank" rel="noopener">impressum</a> · <a href="https://falkoss.org/datenschutz.html" target="_blank" rel="noopener">datenschutz</a></span>
+  </footer>
+
+  <script src="js/model.js"></script>
+  <script src="data/kernoid.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/framework.js"></script>
+  <script src="data/foundation.js"></script>
+  <script src="data/cloud.js"></script>
+  <script src="data/roadmap.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

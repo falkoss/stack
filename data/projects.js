@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The projects and what each adds of its own. `plans` is what a project is meant to stand on later: drawn dashed, and
+// not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
+// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1.
+STACK.project({
+  id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.9", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
+  text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
+  how: "The other programs take logins, encrypted spaces, storage and signed events from here instead of building them again.",
+  uses: ["identity", "mail", "groupware", "storage", "spaces", "blocks", "operation"],
+});
+STACK.project({
+  id: "aktujo", name: "aktujo", claim: "documents", status: "0.5", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
+  text: "The life of a document: scan, read, label, keep every version, find, share – end-to-end encrypted.",
+  how: "Stands on kernoid since 0.5: every document is a stream in an encrypted space, and a kernoid is its relay. Logging in on a server with kernoid's identity is planned.",
+  uses: ["documents"], plans: ["identity", "evidence", "access"],
+}, [
+  { title: null, bricks: [
+    { id: "documents", name: "Documents", kind: "concept", text: "A document is more than a file: it has versions, a kind, fields, text that was read from it, and a history of every step.", how: "One encrypted stream per document.", uses: ["spaces", "doc-kinds", "ocr", "scan", "pdf", "sqlcipher", "fts", "approvals", "pades"], crates: ["aktujo-doc", "aktujo-sdk"], links: [["aktujo RFC 0012", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0012-on-kernoid.md"]] },
+  ] },
+  { title: null, bricks: [
+    { id: "doc-kinds", name: "Kinds and rules", kind: "mechanism", text: "What an invoice, a contract or a certificate looks like, and where its date stands, is data – not program code. Everyone can add kinds.", how: "aktujo suggests, a person confirms. Templates come from an open catalogue.", uses: ["json"], crates: ["aktujo-rules"], links: [["aktujo RFC 0005", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0005-pure-core.md"]] },
+    { id: "pdf", name: "PDF", kind: "format", text: "A page that looks the same everywhere, with text, fonts and images inside – and room for attachments and signatures.", how: "Read and drawn in pure Rust.", specs: [["ISO 32000-2", "https://pdfa.org/resource/iso-32000-2/"]], uses: ["deflate"], crates: ["hayro", "krilla", "lopdf"] },
+    { id: "ocr", name: "Text recognition", kind: "mechanism", text: "Turns the picture of a page into text, with two small neural networks: one finds the lines, one reads them.", how: "Runs on your own device; no page goes to a cloud.", specs: [["PaddleOCR", "https://github.com/PaddlePaddle/PaddleOCR"], ["ONNX", "https://onnx.ai/onnx/"]], uses: ["scan"], crates: ["aktujo-extract", "tract-onnx"], links: [["aktujo RFC 0003", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0003-recognition.md"]] },
+    { id: "scan", name: "Improving scans", kind: "mechanism", text: "Finds the edges of a page in a photo, straightens it and lifts the writing from the background.", how: "Before reading, and for keeping.", crates: ["aktujo-scan"] },
+    { id: "approvals", name: "Approval steps", kind: "mechanism", text: "A checks, B approves, C signs: a document walks through its stations, and every step is recorded.", how: "In aktujo's plan, not designed yet.", uses: ["signed-events", "jobs", "notify"], state: "planned" },
+    { id: "pades", name: "Signing documents", kind: "format", text: "A signature in the PDF itself that the EU recognises by law. At the highest level it equals one by hand.", how: "Designed: checking first, then signing; qualified signatures only through approved providers.", specs: [["ETSI EN 319 142-1", "https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/"], ["eIDAS", "https://eur-lex.europa.eu/eli/reg/2014/910"]], uses: ["pdf", "cms", "timestamps"], links: [["aktujo RFC 0010", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0010-signatures.md"]], state: "planned" },
+  ] },
+]);
+STACK.project({
+  id: "plektaro", name: "plektaro", claim: "works and approvals", status: "in development", url: "https://plektaro.github.io/website/", repo: "https://github.com/plektaro/plektaro",
+  text: "The shared memory of a work – code, text, data: its branches, merges and signed approvals, kept inside the work itself.",
+  how: "Takes logins, signed events, storage for large files and the protocol for build runners from kernoid.",
+  uses: ["forge"],
+}, [
+  { title: null, bricks: [
+    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "No release yet.", uses: ["git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
+  ] },
+  { title: null, bricks: [
+    { id: "git", name: "Git", kind: "format", text: "Every state of a work, named by its hash and linked to the one before. Everyone who has a copy has the whole history.", how: "Repositories in the new SHA-256 format, too.", specs: [["Git internals", "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"]], uses: ["sha2", "sha1", "deflate"] },
+    { id: "git-http", name: "Git over HTTP", kind: "protocol", text: "How clone, fetch and push talk to a server: both sides say what they have, and only the missing part is sent.", how: "Served through the git program itself.", specs: [["Git HTTP protocol", "https://git-scm.com/docs/http-protocol"], ["Git protocol v2", "https://git-scm.com/docs/protocol-v2"]], uses: ["git", "http"] },
+    { id: "git-lfs", name: "Git LFS", kind: "protocol", text: "Keeps large files outside the history and leaves only a pointer in it, so that a repository stays quick.", how: "The files lie in kernoid's content-addressed store, in a folder or in S3.", specs: [["Git LFS", "https://github.com/git-lfs/git-lfs/tree/main/docs"]], uses: ["git-http", "blob"] },
+    { id: "rules", name: "Rules in the work", kind: "mechanism", text: "Who may change what, and whose approval is needed, stands signed inside the work. Anyone can check it after a clone, without trusting the server.", how: "The server enforces them at every push.", uses: ["signed-events", "checkpoints", "git"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]] },
+    { id: "proposals", name: "Proposals and reviews", kind: "mechanism", text: "Suggest a change, discuss it line by line, approve it, merge it. The approval is signed in the reviewer's browser.", how: "The key stays in the browser; the signing runs as WebAssembly.", uses: ["rules", "git", "wasm"] },
+    { id: "deployments", name: "Signed deployments", kind: "mechanism", text: "Something goes into production only after the named people have signed for exactly this version.", how: "Being built.", uses: ["rules", "ci"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]], state: "partial" },
+    { id: "ci", name: "Automatic checks", kind: "mechanism", text: "Every push starts jobs: build, test, publish. What runs is written in the work itself.", how: "Being built; its queue speaks kernoid's runner protocol.", uses: ["runners", "toml", "git", "xchacha"], crates: ["kernoid-runner"], state: "partial" },
+    { id: "forge-federation", name: "Federation", kind: "protocol", text: "Working on something that lives on another server, with your own account – as mail has always worked.", how: "An aim of plektaro, not designed yet.", uses: ["signed-events", "http"], state: "planned" },
+  ] },
+]);
+STACK.project({
+  id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.3", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
+  text: "Accounting for everyone, from private finances to companies: local first, offline, synchronised end-to-end encrypted.",
+  how: "Stands on librotenado today, with a relay of its own. Moving onto kernoid is planned and has not begun.",
+  uses: ["books"], plans: ["identity", "spaces"],
+}, [
+  { title: null, bricks: [
+    { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "invoicing", "filings", "books-sync", "sqlite"], crates: [] },
+  ] },
+  { title: null, bricks: [
+    { id: "bank-import", name: "Bank statements", kind: "mechanism", text: "Reads what the bank delivers and proposes the booking for each entry, learning from earlier ones.", how: "From files so far.", uses: ["camt", "mt940", "fints"], state: "partial" },
+    { id: "fints", name: "FinTS", kind: "protocol", text: "The interface of German banks for account statements and transfers, straight from a program.", how: "A placeholder: the registration is open to falkOSS only once it is founded.", specs: [["FinTS", "https://www.fints.org/de/spezifikation"]], uses: ["http"], state: "planned" },
+    { id: "invoicing", name: "Writing invoices", kind: "mechanism", text: "Invoices that people can read and machines can process, numbered without gaps.", how: "As XRechnung, or as a PDF with the data inside.", uses: ["xrechnung", "zugferd"], crates: ["krilla"] },
+    { id: "law-modules", name: "Law as modules", kind: "mechanism", text: "What a country's law demands is a module: accounts, tax codes, reports, deadlines, each with the time it applied.", how: "Germany first. The mappings have not been reviewed by tax advisers yet.", uses: ["reports"], links: [["spezado design", "https://github.com/spezado/spezado/blob/main/docs/spec.md"]] },
+    { id: "filings", name: "Filing with authorities", kind: "protocol", text: "Tax returns go to the authority through an adapter: a small service of its own for each country.", how: "The interface works; the adapter for the German ELSTER is still missing.", uses: ["reports", "http", "json", "elster"], links: [["librotenado 0007", "https://github.com/librotenado/librotenado/blob/main/spec/0007-filings.md"]], state: "partial" },
+    { id: "elster", name: "ELSTER", kind: "protocol", text: "The electronic gate of the German tax offices. Software must use a library of the tax administration (ERiC) to pass through it.", how: "Waits for falkOSS to be founded; ERiC itself is not free software and stays outside.", specs: [["ELSTER for developers", "https://www.elster.de/elsterweb/infoseite/entwickler"]], uses: ["xml", "http"], state: "planned" },
+    { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "spezado's own relay, following librotenado.", uses: ["books-encryption", "http"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
+  ] },
+]);
+STACK.project({
+  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.24", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
+  text: "One model for bookings, receipts, invoices, reports and filings in Europe, into which existing formats translate and back. Anyone may implement it.",
+  how: "Independent of kernoid: a specification and a library under MIT. Many ideas are related – events, clocks, canonical JSON – but it shares no code with kernoid.",
+  uses: ["accounting-model"],
+}, [
+  { title: null, bricks: [
+    { id: "accounting-model", name: "Accounting model", kind: "concept", text: "What books are, independent of country and program: accounts, bookings, documents, parties, reports.", how: "A specification with a reference library in Rust.", uses: ["double-entry", "books-events", "books-encryption", "en16931", "camt", "mt940", "reports", "audit-export"], crates: ["librotenado"], links: [["librotenado spec", "https://github.com/librotenado/librotenado/tree/main/spec"]] },
+  ] },
+  { title: "Books", bricks: [
+    { id: "double-entry", name: "Double entry", kind: "mechanism", text: "Every amount is booked twice, where it comes from and where it goes. The sum is always zero – a check that has worked for over 500 years.", how: "On a harmonised chart of accounts; national ones such as SKR 03 are translations.", links: [["librotenado 0004", "https://github.com/librotenado/librotenado/blob/main/spec/0004-chart-of-accounts.md"]], crates: ["librotenado"] },
+    { id: "books-events", name: "Books as events", kind: "mechanism", text: "Nothing is overwritten: a mistake is corrected by a further booking. That is what the law asks of proper books, and it makes merging easy.", how: "A chain of hashes per device.", uses: ["event-sourcing", "jcs", "sha2", "hlc", "uuid"], links: [["librotenado 0002", "https://github.com/librotenado/librotenado/blob/main/spec/0002-events.md"]], crates: ["librotenado"] },
+    { id: "books-encryption", name: "Encrypted books", kind: "mechanism", text: "Only the members of a set of books can read it. A list of members, signed and chained, says who that is.", how: "Classic cryptography for now, not post-quantum yet.", uses: ["hpke", "xchacha", "ed25519", "hkdf", "jcs"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]], crates: ["librotenado"] },
+  ] },
+  { title: "Invoices", bricks: [
+    { id: "en16931", name: "EN 16931", kind: "format", text: "The European norm for what an electronic invoice contains, from the seller to the tax per line. Public bodies must accept it.", how: "Read and written.", specs: [["EN 16931", "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Obtaining+a+copy+of+the+European+standard+on+eInvoicing"]], uses: ["ubl", "cii"], crates: ["librotenado"], links: [["librotenado 0005", "https://github.com/librotenado/librotenado/blob/main/spec/0005-documents.md"]] },
+    { id: "ubl", name: "UBL", kind: "format", text: "One of the two XML forms in which an EN 16931 invoice may be written. The Peppol network uses it.", specs: [["OASIS UBL 2.1", "https://docs.oasis-open.org/ubl/UBL-2.1.html"]], uses: ["xml"], crates: ["librotenado"] },
+    { id: "cii", name: "CII", kind: "format", text: "The other permitted XML form, from the United Nations.", specs: [["UN/CEFACT", "https://unece.org/trade/uncefact/xml-schemas"]], uses: ["xml"], crates: ["librotenado"] },
+    { id: "xrechnung", name: "XRechnung", kind: "format", text: "The German edition of EN 16931, with extra rules for invoices to public bodies.", how: "Written, and checked against the most important rules.", specs: [["XRechnung (KoSIT)", "https://xeinkauf.de/xrechnung/"]], uses: ["en16931"], crates: ["librotenado"] },
+    { id: "zugferd", name: "ZUGFeRD", kind: "format", text: "A PDF with the invoice data attached inside: people see a page, programs read the XML. Called Factur-X in France.", specs: [["FeRD", "https://www.ferd-net.de/"]], uses: ["en16931", "pdf"], crates: ["librotenado"] },
+  ] },
+  { title: "Bank and authorities", bricks: [
+    { id: "camt", name: "camt.053", kind: "format", text: "The bank statement in the worldwide language of banks, ISO 20022.", specs: [["ISO 20022", "https://www.iso20022.org/iso-20022-message-definitions"]], uses: ["xml"], crates: ["librotenado"] },
+    { id: "mt940", name: "MT940", kind: "format", text: "Its predecessor from the SWIFT network: terse lines, still offered by many banks.", specs: [["SWIFT standards", "https://www.swift.com/standards"]], crates: ["librotenado"] },
+    { id: "reports", name: "Reports", kind: "format", text: "Balance sheet, profit and loss, VAT return: which account counts in which line stands in tables, with the years they apply to.", how: "The German forms of 2026.", uses: ["double-entry", "json", "xbrl"], crates: ["librotenado"], links: [["librotenado 0009", "https://github.com/librotenado/librotenado/blob/main/spec/0009-reports.md"]], state: "partial" },
+    { id: "xbrl", name: "XBRL", kind: "format", text: "Annual accounts for machines: each figure carries its meaning from an official dictionary. German companies file their E-Bilanz this way.", how: "The figures are derived; writing the file is open.", specs: [["XBRL 2.1", "https://specifications.xbrl.org/"]], uses: ["xml"], links: [["librotenado 0009", "https://github.com/librotenado/librotenado/blob/main/spec/0009-reports.md"]], state: "planned" },
+    { id: "audit-export", name: "Audit export", kind: "format", text: "Hands the tax auditor all books in a form their software can read.", how: "After the German GoBD.", uses: ["books-events", "xml"], crates: ["librotenado"], links: [["librotenado 0010", "https://github.com/librotenado/librotenado/blob/main/spec/0010-audit.md"]] },
+  ] },
+]);
+STACK.project({
+  id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.3", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
+  text: "Finds addresses and draws maps on your own server, from official data and OpenStreetMap. No address goes to a third party.",
+  how: "Independent of kernoid: public data, one program and one file, no accounts and no database.",
+  uses: ["geocoding", "map"],
+}, [
+  { title: null, bricks: [
+    { id: "geocoding", name: "Geocoding", kind: "concept", text: "From an address to a point on the earth, and back. Behind every “find near me” and every delivery.", how: "All of Germany on a small server.", uses: ["geo-index", "address-data", "osm", "crs", "geojson"], crates: ["birdokulo"], links: [["birdokulo spec", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md"]] },
+    { id: "map", name: "Map", kind: "concept", text: "A map of our own, drawn on your graphics card, with buildings in 3D and terrain. No tile server of a third party.", how: "The same engine in the browser and in apps.", uses: ["tiles", "gpu", "osm", "citygml", "terrain", "gis-layers"], crates: ["birdokulo-map"], links: [["birdokulo map", "https://github.com/birdokulo/birdokulo/blob/main/docs/map.md"]] },
+  ] },
+  { title: "Finding", bricks: [
+    { id: "geo-index", name: "Index of names", kind: "mechanism", text: "Holds over a million street names so compactly that a search – with typing errors – takes milliseconds.", how: "Finite state transducers and Levenshtein automata.", specs: [["Index 1,600,000,000 Keys", "https://burntsushi.net/transducers/"]], crates: ["fst"] },
+    { id: "geojson", name: "GeoJSON", kind: "format", text: "Points, lines and areas as JSON. Nearly every map program reads it.", how: "One of the answer forms, so that clients of Photon and Nominatim keep working.", specs: ["RFC 7946"], uses: ["json", "crs"] },
+  ] },
+  { title: "Data", bricks: [
+    { id: "address-data", name: "Official addresses", kind: "format", text: "The house coordinates of the German states: every house number measured by the surveying office.", how: "Kept apart from other sources, each with its licence.", links: [["birdokulo sources", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md#71-sources"]], uses: ["crs"], crates: ["birdokulo-sources"] },
+    { id: "osm", name: "OpenStreetMap", kind: "format", text: "The free map of the world, drawn by volunteers: points, lines and relations with tags.", how: "Read from its compact PBF files.", specs: [["OSM PBF", "https://wiki.openstreetmap.org/wiki/PBF_Format"]], uses: ["protobuf", "deflate"], crates: ["osmpbf"] },
+    { id: "citygml", name: "CityGML", kind: "format", text: "Models of whole cities: every building with walls and roof shape, published by the surveying offices.", how: "For the 3D buildings.", specs: [["OGC CityGML", "https://www.ogc.org/standards/citygml/"]], uses: ["xml", "crs"], crates: ["birdokulo-map-prep"] },
+    { id: "terrain", name: "Terrain model", kind: "format", text: "The height of the ground on a regular grid, stored as an image whose pixels are metres.", specs: [["OGC GeoTIFF", "https://www.ogc.org/standards/geotiff/"]], uses: ["crs"], crates: ["birdokulo-map-prep"] },
+    { id: "crs", name: "Coordinates", kind: "mechanism", text: "The earth is round, maps are flat. Each country measures in a system of its own, and they have to be converted exactly.", how: "From UTM to the WGS 84 of GPS, and to Web Mercator for the screen.", specs: [["EPSG 25833", "https://epsg.io/25833"], ["EPSG 4326", "https://epsg.io/4326"]], crates: ["birdokulo-sources"] },
+  ] },
+  { title: "Drawing", bricks: [
+    { id: "tiles", name: "Map tiles", kind: "format", text: "The world cut into squares for each zoom level, so that only what is visible gets loaded.", how: "A format of our own, already in the shape the graphics card wants.", uses: ["deflate", "crs", "http"], crates: ["birdokulo-map-format"], links: [["birdokulo map", "https://github.com/birdokulo/birdokulo/blob/main/docs/map.md"]] },
+    { id: "gis-layers", name: "Layers", kind: "mechanism", text: "Lays anything over the map – land values, parcels, power lines – each layer with its source and licence.", how: "The direction for later; utility lines exist as a first one.", uses: ["tiles"], links: [["birdokulo spec 12", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md#12-later-a-gis"]], state: "partial" },
+    { id: "gpu", name: "WebGPU", kind: "engine", text: "The modern way to the graphics card, the same in browsers and native programs.", how: "On Metal, Vulkan and DirectX, too; WebGL 2 where WebGPU is missing.", specs: [["W3C WebGPU", "https://www.w3.org/TR/webgpu/"]], crates: ["wgpu"] },
+  ] },
+]);
+
+STACK.project({
+  id: "verkodo", name: "verkodo", claim: "knowledge, checked by machine", status: "early 0.6", url: "https://verkodo.org", repo: "https://github.com/verkodo/verkodo",
+  text: "Mathematics and law written formally instead of as prose. A machine checks that it holds, and readable pages are generated from it.",
+  how: "Independent of kernoid: knowledge lives in plain files, one program checks and publishes them. No accounts, no database.",
+  uses: ["formal-knowledge"],
+}, [
+  { title: null, bricks: [
+    { id: "formal-knowledge", name: "Formal knowledge", kind: "concept", text: "A theorem or a paragraph of law, written so exactly that a computer can check it, calculate with it and explain every word in it.", how: "The knowledge itself grows in sciaro: analysis and German tax law first.", uses: ["vk-lang", "bridges", "norms", "lean", "explained-text", "typst", "lsp", "sciaro"], crates: ["verkodo"], links: [["verkodo whitepaper", "https://github.com/verkodo/whitepaper"]] },
+  ] },
+  { title: "Writing", bricks: [
+    { id: "vk-lang", name: "The .vk language", kind: "format", text: "Text files that say what is defined, claimed and proved, with labels in any language. Every name points to the place it comes from.", how: "One language for mathematics and law; still a draft.", uses: ["utf8"], crates: ["verkodo-syntax", "verkodo-core"], links: [["the language", "https://verkodo.dev/language.html"]] },
+    { id: "bridges", name: "Definitions and bridges", kind: "mechanism", text: "The same idea is often defined in several ways. A bridge is the proof that two definitions mean the same.", how: "A bridge without a proof is shown as open, never assumed.", uses: ["vk-lang", "lean"], crates: ["verkodo-core"] },
+    { id: "norms", name: "Law as functions", kind: "mechanism", text: "A provision becomes a function: the facts go in, the result comes out, such as the income tax. Each version of a law has its dates.", how: "Obligations, permissions and judgements can be written, too. Not legal or tax advice.", uses: ["vk-lang", "lean"], crates: ["verkodo-core"], links: [["law in the language", "https://verkodo.dev/language.html#law"]], state: "partial" },
+    { id: "sciaro", name: "sciaro", kind: "mechanism", text: "A library of formal knowledge, sourced and checked: calculus, value added tax, wage tax, public holidays. Free for everyone to build on.", how: "At its beginning. Results are compared with official tables.", uses: ["vk-lang", "bridges", "norms"], links: [["sciaro.verkodo.org", "https://sciaro.verkodo.org/"], ["source", "https://github.com/verkodo/sciaro"]], state: "partial" },
+  ] },
+  { title: "Checking and reading", bricks: [
+    { id: "lean", name: "Lean 4", kind: "engine", text: "A proof assistant: a small core checks each step of a proof, so that nobody has to trust the author. Its library Mathlib holds much of known mathematics.", how: "verkodo writes Lean files and brings the verdict back to the line it belongs to.", specs: [["Lean", "https://lean-lang.org/doc/reference/latest/"], ["Mathlib", "https://leanprover-community.github.io/mathlib4_docs/"]], crates: ["verkodo-lean"] },
+    { id: "explained-text", name: "Text that explains itself", kind: "mechanism", text: "Pages generated from the formal source. Point at a word and see its definition, then the words in that, down to the foundations.", how: "The links come from the formalisation; nobody sets them by hand.", uses: ["vk-lang", "html"], crates: ["verkodo-render"] },
+    { id: "typst", name: "Typst", kind: "engine", text: "Turns text with formulas into printed pages. A modern successor to LaTeX.", how: "A path through the knowledge becomes a PDF this way.", specs: [["Typst", "https://typst.app/docs/"]], uses: ["pdf"] },
+    { id: "lsp", name: "LSP", kind: "protocol", text: "Lets any code editor ask a language for errors, explanations and the place of a definition. One server instead of a plug-in for each editor.", how: "verkodo's language server also shows Lean's verdict.", specs: [["Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"]], uses: ["json"], crates: ["verkodo-lsp", "lsp-server"] },
+  ] },
+]);

@@ -29,7 +29,7 @@ const STACK = (() => {
   }
 
   function needState(need, at) {
-    if (need.state === "built" || need.state === "none") return need.state;
+    if (!["partial", "planned"].includes(need.state)) return need.state;
     const due = index(road.cloud[need.need]);
     if (at >= due) return "built";
     return need.state === "partial" || at === due - 1 ? "partial" : "planned";

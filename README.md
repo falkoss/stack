@@ -7,7 +7,7 @@ and identity down to SHA-256, what it is built from, and how far it is. To be pu
   it, all on one framework and one foundation. In the row above: notenwart, meant to be the
   first program built with them. Point at a brick to see its relations, click it for the explanation.
 - **take apart** – one brick with everything below it, down to the smallest parts.
-- **open cloud** – what an organisation needs, and which bricks cover it.
+- **open cloud** – what an organisation needs, and who covers it: our bricks, free software of others, or a later project.
 - **the slider** – the plan by quarter. **The quarters are a proposal**, not a decision.
 
 One static page: no build step, no framework, no external resources, no cookies, no tracking.
@@ -26,7 +26,7 @@ Everything the page says is in `data/`:
 | `data/projects.js` | the projects and the bricks of their own |
 | `data/framework.js` | how the programs are built, and which project has which part (`have`) |
 | `data/foundation.js` | cryptography, formats, network, databases |
-| `data/cloud.js` | what an open cloud needs |
+| `data/cloud.js` | what an open cloud needs, and the free software of others that fits 
 | `data/roadmap.js` | **the plan**: the quarter each unfinished brick is done, and when a project moves onto it |
 
 A brick:

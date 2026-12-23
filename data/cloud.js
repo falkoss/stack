@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What an open cloud for organisations needs, and how far the bricks above cover it. The list is a proposal, not a
-// decision; `none` means that no falkOSS project covers it.
+// decision. Where no falkOSS project covers a need, `open` names free software of others that fits our principles – a free
+// licence and everything included, no paid edition that holds features back – in `with`; `own` is a project we want to
+// take on after 2027; `none` means that nothing is chosen yet.
 STACK.cloud([
   { area: "People and access", needs: [
     { need: "One login for everything", by: ["identity", "oidc", "passkeys"], state: "built" },
@@ -12,21 +14,21 @@ STACK.cloud([
     { need: "Email", by: ["mail"], state: "built" },
     { need: "Calendars and contacts", by: ["groupware"], state: "built" },
     { need: "Tasks", by: ["tasks"], state: "planned" },
-    { need: "Project management", by: [], state: "none", note: "issues in plektaro and tasks in kernoid are only parts of it" },
+    { need: "Project management", by: [], state: "own", note: "a project of our own; until then issues in plektaro and tasks in kernoid" },
     { need: "Files", by: ["storage"], state: "built" },
-    { need: "Video meetings", by: ["modules"], state: "built", note: "through Jitsi, not a project of ours" },
+    { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
     { need: "Editing office documents together", by: ["office"], state: "planned", note: "with an outside editor" },
-    { need: "Chat", by: [], state: "none" },
-    { need: "Knowledge base", by: [], state: "none", note: "a wiki and notes for the whole organisation" },
-    { need: "Forms and surveys", by: [], state: "none" },
-    { need: "AI assistant", by: [], state: "none", note: "one that leaves the data where it is" },
+    { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "an open protocol with threads, and a server for it in Rust" },
+    { need: "Knowledge base", by: [], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "open", note: "one edition; logs in through OpenID Connect" },
+    { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "open", note: "the edition you run yourself" },
+    { need: "AI assistant", by: [], with: [["goose", "https://goose-docs.ai/"]], state: "open", note: "one of many open agents; can run models on your own machine" },
   ] },
   { area: "Records and business", needs: [
     { need: "Moving in from another provider", by: ["migration"], state: "planned" },
     { need: "Document archive", by: ["documents"], state: "built", note: "with retention rules, locks and final deletion" },
     { need: "Legally valid signatures", by: ["pades", "approvals"], state: "planned" },
-    { need: "Customers and sales (CRM)", by: [], state: "none", note: "kernoid keeps the contacts, not what is agreed with them" },
-    { need: "Automation of everyday work", by: [], state: "none", note: "kernoid has jobs and plans webhooks; building workflows from them is missing" },
+    { need: "Customers and sales (CRM)", by: [], state: "own", note: "a project of our own; until then kernoid keeps the contacts" },
+    { need: "Automation of everyday work", by: [], with: [["Node-RED", "https://nodered.org/"]], state: "open", note: "kernoid has jobs and plans webhooks to start it" },
     { need: "Accounting", by: ["books", "accounting-model"], state: "partial", note: "a preview; not for real tax returns yet" },
     { need: "Electronic invoices", by: ["en16931", "xrechnung", "zugferd"], state: "built" },
     { need: "Addresses and maps", by: ["geocoding", "map"], state: "partial", note: "early; Germany only" },
@@ -47,9 +49,9 @@ STACK.cloud([
   { area: "Running it", needs: [
     { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
     { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
-    { need: "Device management", by: [], state: "none", note: "phones and computers of the organisation" },
+    { need: "Device management", by: [], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "none", note: "Apple devices only; for Android, Windows and Linux nothing is chosen yet" },
     { need: "Monitoring", by: ["metrics", "otel"], state: "built", note: "the data; dashboards come from others" },
     { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
-    { need: "Backup", by: [], state: "none", note: "with the tools of PostgreSQL and S3" },
+    { need: "Backup", by: [], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "open", note: "for PostgreSQL and for the object storage" },
   ] },
 ]);

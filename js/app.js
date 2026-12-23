@@ -10,7 +10,7 @@
   const range = document.getElementById("quarter");
   const narrow = matchMedia("(max-width: 1000px)");
   const KINDS = { project: "project", concept: "concept", protocol: "protocol", format: "format", mechanism: "mechanism", algorithm: "algorithm", engine: "technology" };
-  const STATES = { built: "built", partial: "being built", planned: "planned", none: "not covered" };
+  const STATES = { built: "built", partial: "being built", planned: "planned", open: "free software", own: "ours, later", none: "open question" };
   const now = { view: "map", brick: null, at: 0 };
 
   // ---- small helpers
@@ -213,7 +213,7 @@
 
   // ---- view: open cloud
   function drawCloud() {
-    const tally = { built: 0, partial: 0, planned: 0, none: 0 };
+    const tally = { built: 0, partial: 0, planned: 0, open: 0, own: 0, none: 0 };
     const areas = STACK.cloudAreas.map((a) => h("section", { class: "need-area" }, h("h3", {}, a.area),
       a.needs.map((n) => {
         const state = STACK.needState(n, now.at);
@@ -221,12 +221,14 @@
         return h("div", { class: `need ${state}` },
           h("div", { class: "needhead" }, h("h4", {}, n.need), h("span", { class: `state ${state}` }, STATES[state])),
           n.note && h("p", {}, n.note),
-          n.by.length > 0 && h("div", { class: "bricks" }, n.by.map((id) => brickButton(id))));
+          (n.by.length > 0 || n.with) && h("div", { class: "bricks" }, n.by.map((id) => brickButton(id)),
+            (n.with || []).map(([name, url]) => h("a", { class: "outside", href: url, rel: "noopener", target: "_blank" }, `${name} ↗`))));
       })));
     stage.replaceChildren(h("div", { class: "cloud" },
       h("div", { class: "slabhead" }, h("h2", {}, "an open cloud for organisations"),
-        h("p", {}, `What a European organisation needs to run on free software alone, and how far the projects cover it in ${quarter().label}: `,
-          `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned, ${tally.none} not covered. The list is a proposal.`)),
+        h("p", {}, `What a European organisation needs to run on free software alone, and who covers it in ${quarter().label}: `,
+          `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned by our projects; ${tally.open} by free software of others, ${tally.own} a later project of ours, ${tally.none} still an open question. `,
+          "What others make is named only if all of it is free; it is not connected to kernoid yet, except Jitsi. The list is a proposal.")),
       h("div", { class: "needs" }, areas)));
   }
 

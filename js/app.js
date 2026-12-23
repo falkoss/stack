@@ -230,7 +230,7 @@
       h("div", { class: "slabhead" }, h("h2", {}, "an open cloud for organisations"),
         h("p", {}, `What a European organisation needs to run on free software alone, and who covers it in ${quarter().label}: `,
           `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned by us; ${tally.open} by free software of others${tally.none ? `, ${tally.none} still an open question` : ""}. `,
-          "We take on everything ourselves by the end of 2027, except chat, video meetings, the office editor and an AI assistant; the independent audit follows in 2028. What others make is free software; only Jitsi is connected to kernoid so far. The quarters are a proposal.")),
+          "We take on everything ourselves by the end of 2027, except chat, video meetings, the office editor and an AI assistant; the independent audit follows in 2028. What others make is named only if all of it is free; only Jitsi is connected to kernoid so far. The quarters are a proposal.")),
       h("div", { class: "needs" }, areas)));
   }
 

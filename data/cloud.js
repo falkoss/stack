@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What an open cloud for organisations needs, and how far the bricks above cover it. We take on every need ourselves by
-// the end of 2027, except chat, video meetings and an AI assistant: there `open` names free software of others, in
-// `with`. It must fit our principles – a free licence and everything included, no paid edition that holds features back.
-// `until` says what helps until a planned need is built (its software, if any, in `with`, too); `none` means that
-// nothing is chosen yet.
+// the end of 2027, except chat, video meetings, the office editor, dashboards and an AI assistant: there `with` names
+// free software of others, and `open` marks a need that it covers alone. It must fit our principles – a free licence and
+// everything included; where a paid edition exists, the note says so. `until` says what helps until a planned need is
+// built (its software, if any, in `with`, too); `none` means that nothing is chosen yet.
 STACK.cloud([
   { area: "People and access", needs: [
     { need: "One login for everything", by: ["identity", "oidc", "passkeys"], state: "built" },
@@ -18,7 +18,7 @@ STACK.cloud([
     { need: "Project management", by: [], state: "planned", note: "a project of our own", until: "issues in plektaro, tasks in kernoid" },
     { need: "Files", by: ["storage"], state: "built" },
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
-    { need: "Editing office documents together", by: ["office"], state: "planned", note: "with an outside editor" },
+    { need: "Editing office documents together", by: ["office"], with: [["Collabora Online", "https://github.com/CollaboraOnline/online"]], state: "planned", note: "kernoid connects an editor of others, such as Collabora; we do not write one for now" },
     { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "stays with Matrix, an open protocol with threads; at most we connect it" },
     { need: "Knowledge base", by: ["aktujo"], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "planned", note: "part of aktujo, on its storage and sync", until: "BookStack" },
     { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "planned", note: "one project of our own, together with automation", until: "LimeSurvey" },
@@ -51,7 +51,7 @@ STACK.cloud([
     { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
     { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
     { need: "Device management", by: ["uflosc", "omaflake"], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "planned", note: "grows out of uflosc and omaflake", until: "NanoMDM, for Apple devices only" },
-    { need: "Monitoring", by: ["metrics", "otel"], state: "built", note: "the data; dashboards come from others" },
+    { need: "Monitoring", by: ["metrics", "otel", "uflosc"], with: [["Prometheus", "https://prometheus.io/"], ["Grafana", "https://grafana.com/oss/grafana/"]], state: "partial", note: "kernoid gives metrics today; uflosc will offer metrics and logs of the whole cloud to established tools (Grafana also has a paid edition)" },
     { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
     { need: "Backup", by: ["uflosc"], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "planned", note: "part of uflosc and of device management", until: "pgBackRest for PostgreSQL, rclone for the object storage" },
   ] },

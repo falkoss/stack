@@ -85,6 +85,7 @@ STACK.roadmap({
     "Evidence that lasts": "2027-3",
     "Export, erasure, retention": "2027-2",
     "Limits and quotas": "2027-2",
+    "Monitoring": "2027-3",
     "Project management": "2027-4",
     "Knowledge base": "2027-4",
     "Forms and surveys": "2027-4",

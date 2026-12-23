@@ -18,7 +18,7 @@ STACK.cloud([
     { need: "Project management", by: [], state: "planned", note: "a project of our own", until: "issues in plektaro, tasks in kernoid" },
     { need: "Files", by: ["storage"], state: "built" },
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
-    { need: "Editing office documents together", by: ["office"], with: [["Euro-Office", "https://github.com/Euro-Office/DocumentServer"]], state: "planned", note: "kernoid connects an editor of others, such as Euro-Office; we do not write one for now" },
+    { need: "Editing office documents together", by: ["office"], with: [["Euro-Office", "https://github.com/Euro-Office/DocumentServer"], ["BetterOffice", "https://github.com/openooxml/betteroffice"]], state: "planned", note: "kernoid connects an editor of others, such as Euro-Office; a better one may establish itself, such as BetterOffice in Rust – if none does, we plan our own for 2028" },
     { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "stays with Matrix, an open protocol with threads; at most we connect it" },
     { need: "Knowledge base", by: ["aktujo"], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "planned", note: "part of aktujo, on its storage and sync", until: "BookStack" },
     { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "planned", note: "one project of our own, together with automation", until: "LimeSurvey" },

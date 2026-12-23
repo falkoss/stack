@@ -85,7 +85,7 @@
   function drawMap() {
     const by = Object.fromEntries(projects.map((p) => [p.id, p]));
     const map = h("div", { class: "map" },
-      ["uflosc", "plektaro", "aktujo", "spezado"].map((id) => projectBlock(by[id])),
+      ["uflosc", "omaflake", "plektaro", "aktujo", "spezado"].map((id) => projectBlock(by[id])),
       h("div", { class: "beside" }, projectBlock(by.birdokulo), projectBlock(by.verkodo)),
       ["kernoid", "librotenado"].map((id) => projectBlock(by[id])),
       wideSlab("framework", "framework", "How every program here is built: one core in Rust, everything else around it."),
@@ -289,7 +289,7 @@
       h("div", { class: "kicker" }, h("span", {}, q.label)),
       h("h2", {}, q.title), h("p", { class: "lead" }, q.text),
       now.at === 0 ? [
-        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo and verkodo stand beside it, on the same foundation."),
+        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation."),
         section("how to read it",
           h("ul", { class: "legend" },
             h("li", {}, h("i", { class: "key self" }), "the brick you point at or click"),

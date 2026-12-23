@@ -17,7 +17,7 @@ SPDX-License-Identifier = "CC-BY-ND-4.0"
 
 # The project icons, copied from each project's brand kit under its licence there.
 [[annotations]]
-path = ["assets/projects/aktujo.png", "assets/projects/birdokulo.png", "assets/projects/plektaro.png", "assets/projects/spezado.png", "assets/projects/uflosc.png", "assets/projects/verkodo.png"]
+path = ["assets/projects/aktujo.png", "assets/projects/birdokulo.png", "assets/projects/omaflake.png", "assets/projects/plektaro.png", "assets/projects/spezado.png", "assets/projects/uflosc.png", "assets/projects/verkodo.png"]
 precedence = "override"
 SPDX-FileCopyrightText = "falkOSS – Falcon Lake Open Source Software gUG (haftungsbeschränkt) i. G."
 SPDX-License-Identifier = "CC-BY-ND-4.0"

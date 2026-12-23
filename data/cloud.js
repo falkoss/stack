@@ -19,7 +19,7 @@ STACK.cloud([
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
     { need: "Editing office documents together", by: ["office"], state: "planned", note: "with an outside editor" },
     { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "an open protocol with threads, and a server for it in Rust" },
-    { need: "Knowledge base", by: [], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "open", note: "one edition; logs in through OpenID Connect" },
+    { need: "Knowledge base", by: [], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "own", note: "a project of our own; until then BookStack, which logs in through OpenID Connect" },
     { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "open", note: "the edition you run yourself" },
     { need: "AI assistant", by: [], with: [["goose", "https://goose-docs.ai/"]], state: "open", note: "one of many open agents; can run models on your own machine" },
   ] },

@@ -194,3 +194,10 @@ STACK.project({
     { id: "guest-agent", name: "Guest agent", kind: "mechanism", text: "A helper inside the machine: says when it is ready and carries the clipboard and the camera across.", how: "The camera is on only while an app in the machine uses it.", uses: ["virtio"] },
   ] },
 ]);
+// Built with the bricks, not one of them: `adopter` puts it in the row above the map. Read on 2026-12-23 from notenwart 0.1.0.
+STACK.project({
+  id: "notenwart", name: "notenwart", claim: "sheet music for music schools and ensembles", status: "0.1 · pilot", url: "https://notenwart.app", repo: "https://github.com/notenwart/notenwart", adopter: true,
+  text: "Every player sees exactly the parts they need, on phone, tablet or music stand, online and offline. Scores are uploaded as PDF and split into parts.",
+  how: "A program for its users, not a brick of the cloud – and meant to be the first that stands on it. Today it runs on code of its own; documents from aktujo and the login from kernoid are planned.",
+  uses: ["postgres", "s3", "pdf", "oidc", "smtp", "argon2", "oci"], plans: ["documents", "identity"],
+});

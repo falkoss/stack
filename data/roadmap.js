@@ -60,6 +60,8 @@ STACK.roadmap({
   },
   moves: [
     ["aktujo", "identity", "2027-2"],
+    ["notenwart", "identity", "2027-2"],
+    ["notenwart", "documents", "2027-2"],
     ["aktujo", "access", "2027-3"],
     ["aktujo", "evidence", "2027-3"],
     ["spezado", "identity", "2027-3"],

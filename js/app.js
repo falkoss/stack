@@ -68,11 +68,12 @@
     h("div", { class: "bricks" }, g.bricks.map((b) => brickButton(b.id)))));
 
   // ---- view: the map
+  const projectTitle = (p) => h("button", { type: "button", class: "brick project title", "data-id": p.id },
+    h("img", { src: `assets/projects/${p.id}.png`, alt: "", width: 30, height: 30 }),
+    h("span", {}, h("b", {}, p.name), h("small", {}, p.claim)));
   function projectBlock(p) {
     return h("section", { class: `block ${p.id}`, "aria-label": p.name },
-      h("button", { type: "button", class: "brick project title", "data-id": p.id },
-        h("img", { src: `assets/projects/${p.id}.png`, alt: "", width: 30, height: 30 }),
-        h("span", {}, h("b", {}, p.name), h("small", {}, p.claim))),
+      projectTitle(p),
       p.id === "kernoid"
         ? h("div", { class: "areas" }, slabs.kernoid.map((a) => h("div", { class: "area" }, groupsOf(a.groups))))
         : groupsOf(p.groups));
@@ -85,6 +86,7 @@
   function drawMap() {
     const by = Object.fromEntries(projects.map((p) => [p.id, p]));
     const map = h("div", { class: "map" },
+      h("section", { class: "block adopters", "aria-label": "first adopter" }, h("h4", {}, "first adopter"), projects.filter((p) => p.adopter).map((p) => projectTitle(p))),
       ["uflosc", "omaflake", "plektaro", "aktujo", "spezado"].map((id) => projectBlock(by[id])),
       h("div", { class: "beside" }, projectBlock(by.birdokulo), projectBlock(by.verkodo)),
       ["kernoid", "librotenado"].map((id) => projectBlock(by[id])),
@@ -289,7 +291,7 @@
       h("div", { class: "kicker" }, h("span", {}, q.label)),
       h("h2", {}, q.title), h("p", { class: "lead" }, q.text),
       now.at === 0 ? [
-        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation."),
+        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but is meant to be the first program built with them."),
         section("how to read it",
           h("ul", { class: "legend" },
             h("li", {}, h("i", { class: "key self" }), "the brick you point at or click"),

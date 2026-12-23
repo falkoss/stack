@@ -7,7 +7,7 @@ and identity down to SHA-256, what it is built from, and how far it is. To be pu
   it, all on one framework and one foundation. In the row above: notenwart, meant to be the
   first program built with them. Point at a brick to see its relations, click it for the explanation.
 - **take apart** – one brick with everything below it, down to the smallest parts.
-- **open cloud** – what an organisation needs, and who covers it: our bricks, free software of others, or a later project.
+- **open cloud** – what an organisation needs, and who covers it: our bricks, free software of others, or later work of ours.
 - **the slider** – the plan by quarter. **The quarters are a proposal**, not a decision.
 
 One static page: no build step, no framework, no external resources, no cookies, no tracking.

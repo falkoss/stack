@@ -227,7 +227,7 @@
     stage.replaceChildren(h("div", { class: "cloud" },
       h("div", { class: "slabhead" }, h("h2", {}, "an open cloud for organisations"),
         h("p", {}, `What a European organisation needs to run on free software alone, and who covers it in ${quarter().label}: `,
-          `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned by our projects; ${tally.open} by free software of others, ${tally.own} by later projects of ours, ${tally.none} still an open question. `,
+          `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned by our projects; ${tally.open} by free software of others, ${tally.own} by later work of ours${tally.none ? `, ${tally.none} still an open question` : ""}. `,
           "What others make is named only if all of it is free; it is not connected to kernoid yet, except Jitsi. The list is a proposal.")),
       h("div", { class: "needs" }, areas)));
   }

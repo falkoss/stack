@@ -29,7 +29,7 @@ STACK.cloud([
     { need: "Source code and reviews", by: ["forge"], state: "partial", note: "no release yet" },
     { need: "Automatic builds", by: ["ci", "runners"], state: "partial" },
     { need: "Approved deployments", by: ["deployments"], state: "partial" },
-    { need: "Virtual machines and networks", by: [], state: "none", note: "comes from the hosting provider" },
+    { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "planned", note: "until then from the hosting provider" },
   ] },
   { area: "Security and law", needs: [
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
@@ -40,6 +40,7 @@ STACK.cloud([
   ] },
   { area: "Running it", needs: [
     { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
+    { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
     { need: "Monitoring", by: ["metrics", "otel"], state: "built", note: "the data; dashboards come from others" },
     { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
     { need: "Backup", by: [], state: "none", note: "with the tools of PostgreSQL and S3" },

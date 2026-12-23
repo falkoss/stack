@@ -3,8 +3,8 @@
 An interactive map of the building blocks behind the falkOSS projects: every protocol, format and algorithm, from mail
 and identity down to SHA-256, what it is built from, and how far it is. To be published at **stack.falkoss.org**.
 
-- **map** – kernoid as the core, aktujo, plektaro and spezado on it, librotenado, birdokulo and verkodo beside it, all on one
-  framework and one foundation. Point at a brick to see its relations, click it for the explanation.
+- **map** – kernoid as the core, aktujo, plektaro, spezado and uflosc on it, librotenado, birdokulo and verkodo beside it,
+  all on one framework and one foundation. Point at a brick to see its relations, click it for the explanation.
 - **take apart** – one brick with everything below it, down to the smallest parts.
 - **open cloud** – what an organisation needs, and which bricks cover it.
 - **the slider** – the plan by quarter. **The quarters are a proposal**, not a decision.

@@ -144,3 +144,29 @@ STACK.project({
     { id: "lsp", name: "LSP", kind: "protocol", text: "Lets any code editor ask a language for errors, explanations and the place of a definition. One server instead of a plug-in for each editor.", how: "verkodo's language server also shows Lean's verdict.", specs: [["Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"]], uses: ["json"], crates: ["verkodo-lsp", "lsp-server"] },
   ] },
 ]);
+// Read on 2026-12-23 from uflosc's main branch, before its first release, and from its whitepaper 0.7.
+STACK.project({
+  id: "uflosc", name: "uflosc", claim: "your own and rented computers", status: "in development", url: "https://uflosc.org", repo: "https://github.com/uflosc/uflosc",
+  text: "One way to run every machine and every cloud: your own computers, rented servers and accounts at cloud providers under one interface.",
+  how: "Takes its login, its journal and its signatures from kernoid. So far it plans machines and networks and hears from agents; it starts nothing yet.",
+  uses: ["machines"],
+}, [
+  { title: null, bricks: [
+    { id: "machines", name: "Machines and clouds", kind: "concept", text: "Computers, networks and disks as one cloud, wherever they stand: under the desk, in a rack or at a provider.", how: "A designer in the browser, a command line and an API change the same description. For machines whose users trust each other; renting to strangers needs an independent review first.", uses: ["cloud-journal", "machine-agent", "vms", "private-net", "hypervisor", "cloud-adapters", "cloud-moves", "uflosc-protocol", "oidc"], crates: ["kernoid-auth"], links: [["uflosc whitepaper", "https://github.com/uflosc/whitepaper"], ["concept", "https://uflosc.dev/concept.html"]], state: "partial" },
+  ] },
+  { title: "Describing", bricks: [
+    { id: "cloud-journal", name: "Description and journal", kind: "mechanism", text: "What should run is written down, not clicked together. Every change is one signed entry, so it stays clear who changed what and when.", how: "On kernoid's signed events, in one file and without a database.", uses: ["signed-events", "json"], crates: ["kernoid-base", "kernoid-crypt"], links: [["the server", "https://uflosc.dev/server.html"]] },
+    { id: "machine-agent", name: "Agent", kind: "mechanism", text: "A small program that makes a machine known to its cloud and applies its settings. It asks and never listens, so a machine at home needs no open port.", how: "Both sides sign every message. It only knows a fixed list of tasks – so far, setting SSH keys.", uses: ["hybrid-sig", "http", "ssh"], crates: ["kernoid-crypt"], links: [["the agent", "https://uflosc.dev/agent.html"]], state: "partial" },
+  ] },
+  { title: "Running", bricks: [
+    { id: "vms", name: "Virtual machines", kind: "mechanism", text: "Many computers inside one: each with its own system, separate from the others, started and stopped in moments.", how: "Can be planned in the designer; starting them comes next, first through omaflake.", uses: ["omaflake", "machine-agent"], links: [["first prototype", "https://uflosc.dev/concept.html#first-prototype"]], state: "planned" },
+    { id: "omaflake", name: "omaflake", kind: "engine", text: "Builds and runs virtual machines on one person's computer: NixOS on Linux, NixOS and macOS on a Mac. A falkOSS project of its own.", how: "A module that brings uflosc's agent into its machines is being prepared. That uflosc drives omaflake is planned; whether it stays the base for larger hosts is open.", links: [["omaflake.app", "https://omaflake.app"], ["source", "https://github.com/omaflake/omaflake"]], uses: ["nix"] },
+    { id: "private-net", name: "Private network", kind: "protocol", text: "Connects machines in different places as if they stood in one room, encrypted from one to the other.", how: "Planned on WireGuard, straight between the machines where possible.", specs: [["WireGuard", "https://www.wireguard.com/papers/wireguard.pdf"]], uses: ["udp", "x25519", "hkdf"], state: "planned" },
+    { id: "hypervisor", name: "Hypervisor", kind: "engine", text: "uflosc as the system of a bare machine: install it, and one server is a cloud.", how: "Planned on KVM, the virtualisation in the Linux kernel. NixOS around it is the candidate, not decided.", specs: [["KVM", "https://docs.kernel.org/virt/kvm/index.html"]], uses: ["vms"], state: "planned" },
+  ] },
+  { title: "Connecting", bricks: [
+    { id: "cloud-adapters", name: "Adapters", kind: "mechanism", text: "Translate between uflosc and the interface of another cloud, so that rented machines stand next to your own. Anyone can write one.", how: "Planned, with IONOS first; one for the European interface SECA is meant to follow. Each runs apart and gets only its own provider's key.", specs: [["SECA", "https://github.com/eu-sovereign-cloud/spec"]], uses: ["uflosc-protocol", "http"], state: "planned" },
+    { id: "cloud-moves", name: "Moving between clouds", kind: "mechanism", text: "Takes an environment to another provider or home: first a plan that says what moves and what does not, then the copy, a check and the switch.", how: "Planned. The old environment stays until someone confirms the new one.", specs: [["Data Act", "https://eur-lex.europa.eu/eli/reg/2023/2854/oj"]], uses: ["cloud-journal", "uflosc-protocol", "dns"], state: "planned" },
+    { id: "uflosc-protocol", name: "uflosc protocol", kind: "protocol", text: "An open standard for what every cloud has: machines, images, disks, networks, firewall rules. A public test decides what may call itself compatible.", how: "Planned. A provider that speaks it needs no adapter.", uses: ["json", "http"], links: [["whitepaper, section 3.6", "https://github.com/uflosc/whitepaper/blob/main/whitepaper.md#36-an-open-protocol"]], state: "planned" },
+  ] },
+]);

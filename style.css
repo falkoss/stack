@@ -149,9 +149,8 @@ ul { list-style: none; }
 .state.built::before { background: currentColor; }
 .state.partial::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .state.planned::before { border-style: dashed; }
-.state.open, .state.own { color: var(--pale); }
+.state.open { color: var(--pale); }
 .state.open::before { border-radius: 50%; }
-.state.own::before { border-style: dashed; border-color: var(--amber); }
 .need .outside { font: 12px/1.35 var(--mono); padding: 3px 7px; border: 1px solid var(--edge); color: var(--pale); text-decoration: none; }
 .need .outside:hover { border-color: var(--amber); color: var(--amber); }
 .state.none::before { border-color: transparent; border-bottom-color: currentColor; }

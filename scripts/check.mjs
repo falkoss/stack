@@ -42,7 +42,7 @@ for (const [who, what, q] of road.moves) need(bricks.get(who)?.kind === "project
 const needs = STACK.cloudAreas.flatMap((a) => a.needs);
 for (const n of needs) {
   for (const id of n.by) need(bricks.has(id), `cloud: ${n.need}: ${id} does not exist`);
-  need(["built", "partial", "planned", "open", "own", "none"].includes(n.state), `cloud: ${n.need}: ${n.state}`);
+  need(["built", "partial", "planned", "open", "none"].includes(n.state), `cloud: ${n.need}: ${n.state}`);
   for (const [name, url] of n.with || []) { need(name && url.startsWith("https://"), `cloud: ${n.need}: ${name}`); urls.add(url); }
   need(n.state !== "open" || n.with?.length, `cloud: ${n.need}: open, but names no software`);
   need(["partial", "planned"].includes(n.state) === !!road.cloud[n.need], `cloud: ${n.need}: ${n.state}, quarter ${road.cloud[n.need]}`);

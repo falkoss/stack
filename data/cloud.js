@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// What an open cloud for organisations needs, and how far the bricks above cover it. The list is a proposal, not a
-// decision. Where no falkOSS project covers a need, `open` names free software of others that fits our principles – a free
-// licence and everything included, no paid edition that holds features back – in `with`; `own` is what we
-// want to take on ourselves, later; `none` means that nothing is chosen yet.
+// What an open cloud for organisations needs, and how far the bricks above cover it. We take on every need ourselves by
+// the end of 2027, except chat, video meetings and an AI assistant: there `open` names free software of others, in
+// `with`. It must fit our principles – a free licence and everything included, no paid edition that holds features back.
+// `until` says what helps until a planned need is built (its software, if any, in `with`, too); `none` means that
+// nothing is chosen yet.
 STACK.cloud([
   { area: "People and access", needs: [
     { need: "One login for everything", by: ["identity", "oidc", "passkeys"], state: "built" },
@@ -14,21 +15,21 @@ STACK.cloud([
     { need: "Email", by: ["mail"], state: "built" },
     { need: "Calendars and contacts", by: ["groupware"], state: "built" },
     { need: "Tasks", by: ["tasks"], state: "planned" },
-    { need: "Project management", by: [], state: "own", note: "a project of our own; until then issues in plektaro and tasks in kernoid" },
+    { need: "Project management", by: [], state: "planned", note: "a project of our own", until: "issues in plektaro, tasks in kernoid" },
     { need: "Files", by: ["storage"], state: "built" },
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
     { need: "Editing office documents together", by: ["office"], state: "planned", note: "with an outside editor" },
-    { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "an open protocol with threads, and a server for it in Rust" },
-    { need: "Knowledge base", by: ["aktujo"], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "own", note: "to become part of aktujo, on its storage and sync; until then BookStack" },
-    { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "open", note: "the edition you run yourself; one of our own, together with automation, is an idea" },
-    { need: "AI assistant", by: [], with: [["goose", "https://goose-docs.ai/"]], state: "open", note: "one of many open agents; can run models on your own machine" },
+    { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "stays with Matrix, an open protocol with threads; at most we connect it" },
+    { need: "Knowledge base", by: ["aktujo"], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "planned", note: "part of aktujo, on its storage and sync", until: "BookStack" },
+    { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "planned", note: "one project of our own, together with automation", until: "LimeSurvey" },
+    { need: "AI assistant", by: [], with: [["goose", "https://goose-docs.ai/"]], state: "open", note: "stays with others: there are many open ones, and they change too fast; goose is an example" },
   ] },
   { area: "Records and business", needs: [
     { need: "Moving in from another provider", by: ["migration"], state: "planned" },
     { need: "Document archive", by: ["documents"], state: "built", note: "with retention rules, locks and final deletion" },
     { need: "Legally valid signatures", by: ["pades", "approvals"], state: "planned" },
-    { need: "Customers and sales (CRM)", by: [], state: "own", note: "a project of our own; until then kernoid keeps the contacts" },
-    { need: "Automation of everyday work", by: [], with: [["Node-RED", "https://nodered.org/"]], state: "open", note: "kernoid has jobs and plans webhooks to start it; one of our own, together with forms, is an idea" },
+    { need: "Customers and sales (CRM)", by: [], state: "planned", note: "a project of our own", until: "the contacts in kernoid" },
+    { need: "Automation of everyday work", by: [], with: [["Node-RED", "https://nodered.org/"]], state: "planned", note: "one project of our own, together with forms, on kernoid's jobs and webhooks", until: "Node-RED" },
     { need: "Accounting", by: ["books", "accounting-model"], state: "partial", note: "a preview; not for real tax returns yet" },
     { need: "Electronic invoices", by: ["en16931", "xrechnung", "zugferd"], state: "built" },
     { need: "Addresses and maps", by: ["geocoding", "map"], state: "partial", note: "early; Germany only" },
@@ -37,7 +38,7 @@ STACK.cloud([
     { need: "Source code and reviews", by: ["forge"], state: "partial", note: "no release yet" },
     { need: "Automatic builds", by: ["ci", "runners"], state: "partial" },
     { need: "Approved deployments", by: ["deployments"], state: "partial" },
-    { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "planned", note: "until then from the hosting provider" },
+    { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "planned", until: "those of the hosting provider" },
   ] },
   { area: "Security and law", needs: [
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
@@ -49,9 +50,9 @@ STACK.cloud([
   { area: "Running it", needs: [
     { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
     { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
-    { need: "Device management", by: ["uflosc", "omaflake"], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "own", note: "to grow out of uflosc and omaflake; until then NanoMDM, for Apple devices only" },
+    { need: "Device management", by: ["uflosc", "omaflake"], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "planned", note: "grows out of uflosc and omaflake", until: "NanoMDM, for Apple devices only" },
     { need: "Monitoring", by: ["metrics", "otel"], state: "built", note: "the data; dashboards come from others" },
     { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
-    { need: "Backup", by: ["uflosc"], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "own", note: "to become part of uflosc and of device management; until then with these two" },
+    { need: "Backup", by: ["uflosc"], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "planned", note: "part of uflosc and of device management", until: "pgBackRest for PostgreSQL, rclone for the object storage" },
   ] },
 ]);

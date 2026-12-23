@@ -6,7 +6,7 @@
 //
 //   done[<brick>] = [<quarter>, <what is still missing>]     every brick with a `state` in the other files needs one
 //   moves         = when a project starts to stand on something new (its `plans`)
-//   cloud[<need>] = <quarter>                                needs of cloud.js that have a `state` other than "none"
+//   cloud[<need>] = <quarter>                                needs of cloud.js that have the `state` "partial" or "planned"
 STACK.roadmap({
   quarters: [
     { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code on 22 and 23 December 2026." },
@@ -85,6 +85,13 @@ STACK.roadmap({
     "Evidence that lasts": "2027-3",
     "Export, erasure, retention": "2027-2",
     "Limits and quotas": "2027-2",
+    "Project management": "2027-4",
+    "Knowledge base": "2027-4",
+    "Forms and surveys": "2027-4",
+    "Customers and sales (CRM)": "2027-4",
+    "Automation of everyday work": "2027-4",
+    "Device management": "2027-4",
+    "Backup": "2027-4",
     "Independent security audit": "2028-1",
   },
 });

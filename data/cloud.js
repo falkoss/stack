@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What an open cloud for organisations needs, and how far the bricks above cover it. We take on every need ourselves by
-// the end of 2027, except chat, video meetings, the office editor, dashboards and an AI assistant: there `with` names
+// the end of 2027, except chat, video meetings, the office editor and an AI assistant: there `with` names
 // free software of others, and `open` marks a need that it covers alone. It must fit our principles – a free licence and
 // everything included; where a paid edition exists, the note says so. `until` says what helps until a planned need is
 // built (its software, if any, in `with`, too); `none` means that nothing is chosen yet.
@@ -51,7 +51,7 @@ STACK.cloud([
     { need: "From one machine to a cluster", by: ["oci", "kubernetes", "nix"], state: "built" },
     { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
     { need: "Device management", by: ["uflosc", "omaflake"], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "planned", note: "grows out of uflosc and omaflake", until: "NanoMDM, for Apple devices only" },
-    { need: "Monitoring", by: ["metrics", "otel", "uflosc"], with: [["Prometheus", "https://prometheus.io/"], ["Grafana", "https://grafana.com/oss/grafana/"]], state: "partial", note: "kernoid gives metrics today; uflosc will offer metrics and logs of the whole cloud to established tools (Grafana also has a paid edition)" },
+    { need: "Monitoring", by: ["metrics", "otel", "uflosc"], state: "partial", note: "kernoid gives metrics today; uflosc gets a dashboard of its own, and an open interface for metrics and logs for whoever prefers other tools" },
     { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
     { need: "Backup", by: ["uflosc"], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "planned", note: "part of uflosc and of device management", until: "pgBackRest for PostgreSQL, rclone for the object storage" },
   ] },

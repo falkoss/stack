@@ -42,7 +42,7 @@ STACK.cloud([
   ] },
   { area: "Security and law", needs: [
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
-    { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes; librotenado not yet" },
+    { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes, and with it aktujo and spezado" },
     { need: "Evidence that lasts", by: ["evidence", "timestamps"], state: "partial" },
     { need: "Export, erasure, retention", by: ["privacy"], state: "partial" },
     { need: "Independent security audit", by: [], state: "planned", note: "kernoid says so itself: none yet" },

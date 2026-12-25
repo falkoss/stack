@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The projects and what each adds of its own. `plans` is what a project is meant to stand on later: drawn dashed, and
 // not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
-// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1.
+// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; spezado and librotenado again on 2026-12-25, 0.4.0 and 0.25.0.
 STACK.project({
   id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.9", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
   text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
@@ -47,13 +47,13 @@ STACK.project({
   ] },
 ]);
 STACK.project({
-  id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.3", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
+  id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.4", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
   text: "Accounting for everyone, from private finances to companies: local first, offline, synchronised end-to-end encrypted.",
-  how: "Stands on librotenado today, with a relay of its own. Moving onto kernoid is planned and has not begun.",
-  uses: ["books"], plans: ["identity", "spaces"],
+  how: "Stands on three others: librotenado says what a booking is, kernoid keeps and syncs the books, aktujo reads and keeps the receipts.",
+  uses: ["books"],
 }, [
   { title: null, bricks: [
-    { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "invoicing", "filings", "books-sync", "sqlite"], crates: [] },
+    { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "invoicing", "filings", "receipts", "books-sync", "books-server", "sqlcipher"], crates: [] },
   ] },
   { title: null, bricks: [
     { id: "bank-import", name: "Bank statements", kind: "mechanism", text: "Reads what the bank delivers and proposes the booking for each entry, learning from earlier ones.", how: "From files so far.", uses: ["camt", "mt940", "fints"], state: "partial" },
@@ -62,22 +62,23 @@ STACK.project({
     { id: "law-modules", name: "Law as modules", kind: "mechanism", text: "What a country's law demands is a module: accounts, tax codes, reports, deadlines, each with the time it applied.", how: "Germany first. The mappings have not been reviewed by tax advisers yet.", uses: ["reports"], links: [["spezado design", "https://github.com/spezado/spezado/blob/main/docs/spec.md"]] },
     { id: "filings", name: "Filing with authorities", kind: "protocol", text: "Tax returns go to the authority through an adapter: a small service of its own for each country.", how: "The interface works; the adapter for the German ELSTER is still missing.", uses: ["reports", "http", "json", "elster"], links: [["librotenado 0007", "https://github.com/librotenado/librotenado/blob/main/spec/0007-filings.md"]], state: "partial" },
     { id: "elster", name: "ELSTER", kind: "protocol", text: "The electronic gate of the German tax offices. Software must use a library of the tax administration (ERiC) to pass through it.", how: "Waits for falkOSS to be founded; ERiC itself is not free software and stays outside.", specs: [["ELSTER for developers", "https://www.elster.de/elsterweb/infoseite/entwickler"]], uses: ["xml", "http"], state: "planned" },
-    { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "spezado's own relay, following librotenado.", uses: ["books-encryption", "http"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
+    { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "Each set of books is a space of kernoid's, and kernoid's relay carries it.", uses: ["spaces"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
+    { id: "receipts", name: "Receipts", kind: "mechanism", text: "A photo of a receipt becomes a proposed booking. The receipt is kept as long as the law asks, and found again by any word on it.", how: "An archive of aktujo's inside spezado: it reads, searches and keeps.", uses: ["documents"], crates: ["aktujo-sdk"] },
+    { id: "books-server", name: "Books for several people", kind: "mechanism", text: "An office or an association keeps its books in one place. Everyone sees the books they were let into, and the journal says who booked what.", how: "People log in with their kernoid account, or at another provider. This server can read the books.", uses: ["identity"], crates: ["kernoid-auth"] },
   ] },
 ]);
 STACK.project({
-  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.24", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
+  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.25", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
   text: "One model for bookings, receipts, invoices, reports and filings in Europe, into which existing formats translate and back. Anyone may implement it.",
-  how: "Independent of kernoid: a specification and a library under MIT. Many ideas are related – events, clocks, canonical JSON – but it shares no code with kernoid.",
+  how: "A specification of its own and a library under MIT. Events, clocks and canonical JSON are kernoid's small base library; how books are encrypted and carried is left to whoever uses it.",
   uses: ["accounting-model"],
 }, [
   { title: null, bricks: [
-    { id: "accounting-model", name: "Accounting model", kind: "concept", text: "What books are, independent of country and program: accounts, bookings, documents, parties, reports.", how: "A specification with a reference library in Rust.", uses: ["double-entry", "books-events", "books-encryption", "en16931", "camt", "mt940", "reports", "audit-export"], crates: ["librotenado"], links: [["librotenado spec", "https://github.com/librotenado/librotenado/tree/main/spec"]] },
+    { id: "accounting-model", name: "Accounting model", kind: "concept", text: "What books are, independent of country and program: accounts, bookings, documents, parties, reports.", how: "A specification with a reference library in Rust.", uses: ["double-entry", "books-events", "en16931", "camt", "mt940", "reports", "audit-export"], crates: ["librotenado"], links: [["librotenado spec", "https://github.com/librotenado/librotenado/tree/main/spec"]] },
   ] },
   { title: "Books", bricks: [
     { id: "double-entry", name: "Double entry", kind: "mechanism", text: "Every amount is booked twice, where it comes from and where it goes. The sum is always zero – a check that has worked for over 500 years.", how: "On a harmonised chart of accounts; national ones such as SKR 03 are translations.", links: [["librotenado 0004", "https://github.com/librotenado/librotenado/blob/main/spec/0004-chart-of-accounts.md"]], crates: ["librotenado"] },
     { id: "books-events", name: "Books as events", kind: "mechanism", text: "Nothing is overwritten: a mistake is corrected by a further booking. That is what the law asks of proper books, and it makes merging easy.", how: "A chain of hashes per device.", uses: ["event-sourcing", "jcs", "sha2", "hlc", "uuid"], links: [["librotenado 0002", "https://github.com/librotenado/librotenado/blob/main/spec/0002-events.md"]], crates: ["librotenado"] },
-    { id: "books-encryption", name: "Encrypted books", kind: "mechanism", text: "Only the members of a set of books can read it. A list of members, signed and chained, says who that is.", how: "Classic cryptography for now, not post-quantum yet.", uses: ["hpke", "xchacha", "ed25519", "hkdf", "jcs"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]], crates: ["librotenado"] },
   ] },
   { title: "Invoices", bricks: [
     { id: "en16931", name: "EN 16931", kind: "format", text: "The European norm for what an electronic invoice contains, from the seller to the tax per line. Public bodies must accept it.", how: "Read and written.", specs: [["EN 16931", "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Obtaining+a+copy+of+the+European+standard+on+eInvoicing"]], uses: ["ubl", "cii"], crates: ["librotenado"], links: [["librotenado 0005", "https://github.com/librotenado/librotenado/blob/main/spec/0005-documents.md"]] },

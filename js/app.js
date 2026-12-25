@@ -295,7 +295,7 @@
       h("div", { class: "kicker" }, h("span", {}, q.label)),
       h("h2", {}, q.title), h("p", { class: "lead" }, q.text),
       now.at === 0 ? [
-        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but is meant to be the first program built with them."),
+        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro, spezado and uflosc stand on it. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but is meant to be the first program built with them."),
         section("how to read it",
           h("ul", { class: "legend" },
             h("li", {}, h("i", { class: "key self" }), "the brick you point at or click"),

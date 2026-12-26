@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The projects and what each adds of its own. `plans` is what a project is meant to stand on later: drawn dashed, and
 // not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
-// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1.
+// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; versions, crates and aktujo's server mode again on 2026-12-26.
 STACK.project({
-  id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.9", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
+  id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.10", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
   text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
   how: "The other programs take logins, encrypted spaces, storage and signed events from here instead of building them again.",
   uses: ["identity", "mail", "groupware", "storage", "spaces", "blocks", "operation"],
 });
 STACK.project({
-  id: "aktujo", name: "aktujo", claim: "documents", status: "0.5", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
+  id: "aktujo", name: "aktujo", claim: "documents", status: "0.7", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
   text: "The life of a document: scan, read, label, keep every version, find, share – end-to-end encrypted.",
-  how: "Stands on kernoid since 0.5: every document is a stream in an encrypted space, and a kernoid is its relay. Logging in on a server with kernoid's identity is planned.",
-  uses: ["documents"], plans: ["identity", "evidence", "access"],
+  how: "Stands on kernoid since 0.5: every document is a stream in an encrypted space, and a kernoid is its relay. A server for many people signs them in with kernoid's identity, built in, or at another OpenID provider.",
+  uses: ["documents", "identity"], plans: ["evidence", "access"],
 }, [
   { title: null, bricks: [
-    { id: "documents", name: "Documents", kind: "concept", text: "A document is more than a file: it has versions, a kind, fields, text that was read from it, and a history of every step.", how: "One encrypted stream per document.", uses: ["spaces", "doc-kinds", "ocr", "scan", "pdf", "sqlcipher", "fts", "approvals", "pades"], crates: ["aktujo-doc", "aktujo-sdk"], links: [["aktujo RFC 0012", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0012-on-kernoid.md"]] },
+    { id: "documents", name: "Documents", kind: "concept", text: "A document is more than a file: it has versions, a kind, fields, text that was read from it, and a history of every step.", how: "One encrypted stream per document.", uses: ["spaces", "doc-kinds", "ocr", "scan", "pdf", "sqlcipher", "fts", "approvals", "pades"], crates: ["aktujo-core", "aktujo-service"], links: [["aktujo RFC 0012", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0012-on-kernoid.md"]] },
   ] },
   { title: null, bricks: [
     { id: "doc-kinds", name: "Kinds and rules", kind: "mechanism", text: "What an invoice, a contract or a certificate looks like, and where its date stands, is data – not program code. Everyone can add kinds.", how: "aktujo suggests, a person confirms. Templates come from an open catalogue.", uses: ["json"], crates: ["aktujo-rules"], links: [["aktujo RFC 0005", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0005-pure-core.md"]] },
@@ -95,7 +95,7 @@ STACK.project({
   ] },
 ]);
 STACK.project({
-  id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.3", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
+  id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.4", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
   text: "Finds addresses and draws maps on your own server, from official data and OpenStreetMap. No address goes to a third party.",
   how: "Independent of kernoid: public data, one program and one file, no accounts and no database.",
   uses: ["geocoding", "map"],
@@ -155,7 +155,7 @@ STACK.project({
     { id: "machines", name: "Machines and clouds", kind: "concept", text: "Computers, networks and disks as one cloud, wherever they stand: under the desk, in a rack or at a provider.", how: "A designer in the browser, a command line and an API change the same description. For machines whose users trust each other; renting to strangers needs an independent review first.", uses: ["cloud-journal", "machine-agent", "vms", "private-net", "hypervisor", "cloud-adapters", "cloud-moves", "uflosc-protocol", "oidc"], crates: ["kernoid-auth"], links: [["uflosc whitepaper", "https://github.com/uflosc/whitepaper"], ["concept", "https://uflosc.dev/concept.html"]], state: "partial" },
   ] },
   { title: "Describing", bricks: [
-    { id: "cloud-journal", name: "Description and journal", kind: "mechanism", text: "What should run is written down, not clicked together. Every change is one signed entry, so it stays clear who changed what and when.", how: "On kernoid's signed events, in one file and without a database.", uses: ["signed-events", "json"], crates: ["kernoid-base", "kernoid-crypt"], links: [["the server", "https://uflosc.dev/server.html"]] },
+    { id: "cloud-journal", name: "Description and journal", kind: "mechanism", text: "What should run is written down, not clicked together. Every change is one signed entry, so it stays clear who changed what and when.", how: "On kernoid's signed events, in one file and without a database.", uses: ["signed-events", "json"], crates: ["kernoid-core", "kernoid-crypt"], links: [["the server", "https://uflosc.dev/server.html"]] },
     { id: "machine-agent", name: "Agent", kind: "mechanism", text: "A small program that makes a machine known to its cloud and applies its settings. It asks and never listens, so a machine at home needs no open port.", how: "Both sides sign every message. It only knows a fixed list of tasks – so far, setting SSH keys.", uses: ["hybrid-sig", "http", "ssh"], crates: ["kernoid-crypt"], links: [["the agent", "https://uflosc.dev/agent.html"]], state: "partial" },
   ] },
   { title: "Running", bricks: [
@@ -177,7 +177,7 @@ STACK.project({
   uses: ["disposable-vms"],
 }, [
   { title: null, bricks: [
-    { id: "disposable-vms", name: "Disposable machines", kind: "concept", text: "A computer inside the computer, for trying, working or testing. Reset throws away what happened in it and starts over from the image.", how: "NixOS on Linux, NixOS and macOS on a Mac. A module that brings uflosc's agent into these machines is being prepared.", uses: ["vm-recipes", "vm-images", "qemu", "apple-vz", "guest-agent", "json-rpc", "ssh"], crates: ["omaflake", "omaflake-core"], links: [["omaflake.dev", "https://omaflake.dev"], ["design", "https://omaflake.dev/spec/"]] },
+    { id: "disposable-vms", name: "Disposable machines", kind: "concept", text: "A computer inside the computer, for trying, working or testing. Reset throws away what happened in it and starts over from the image.", how: "NixOS on Linux, NixOS and macOS on a Mac. A module that brings uflosc's agent into these machines is being prepared.", uses: ["vm-recipes", "vm-images", "qemu", "apple-vz", "guest-agent", "json-rpc", "ssh"], crates: ["omaflake", "omaflake-vm"], links: [["omaflake.dev", "https://omaflake.dev"], ["design", "https://omaflake.dev/spec/"]] },
   ] },
   { title: "Describing", bricks: [
     { id: "vm-recipes", name: "Recipes", kind: "mechanism", text: "A short text says what is in a machine: the system, the programs, how it looks. The same recipe gives the same machine everywhere.", how: "Built with Nix; on a Mac's guests through nix-darwin. An open catalog collects them, and anyone can run one of their own.", uses: ["nix", "toml"], links: [["writing recipes", "https://omaflake.dev/recipes/"], ["catalog", "https://github.com/omaflake/catalog"]] },
@@ -190,7 +190,7 @@ STACK.project({
     { id: "virtio", name: "virtio", kind: "protocol", text: "A common language between a virtual machine and its host, so that disks and network cards need not be imitated in every detail.", how: "For disk, network, graphics and shared folders, with QEMU and on the Mac.", specs: [["virtio 1.3", "https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html"]] },
   ] },
   { title: "Connecting", bricks: [
-    { id: "json-rpc", name: "JSON-RPC", kind: "protocol", text: "Calls a function in another program: a name and its arguments go over as JSON, the result comes back the same way.", how: "How the apps, the terminal and scripts reach omaflake's core, on this computer only.", specs: [["JSON-RPC 2.0", "https://www.jsonrpc.org/specification"]], uses: ["json"], crates: ["omaflake-sdk"], links: [["core API", "https://omaflake.dev/api/"]] },
+    { id: "json-rpc", name: "JSON-RPC", kind: "protocol", text: "Calls a function in another program: a name and its arguments go over as JSON, the result comes back the same way.", how: "How the apps, the terminal and scripts reach omaflake's core, on this computer only.", specs: [["JSON-RPC 2.0", "https://www.jsonrpc.org/specification"]], uses: ["json"], crates: ["omaflake-client"], links: [["core API", "https://omaflake.dev/api/"]] },
     { id: "guest-agent", name: "Guest agent", kind: "mechanism", text: "A helper inside the machine: says when it is ready and carries the clipboard and the camera across.", how: "The camera is on only while an app in the machine uses it.", uses: ["virtio"] },
   ] },
 ]);

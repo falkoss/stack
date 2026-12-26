@@ -238,8 +238,8 @@
   const chips = (ids) => h("div", { class: "bricks" }, ids.map((id) => brickButton(id)));
   const link = (label, url) => h("a", { href: url, rel: "noopener", target: "_blank" }, label);
   const KPR = { 1: "data-and-event-model", 2: "mail-data-model", 3: "accounts-logins-services", 4: "calendars-and-contacts", 5: "files", 6: "end-to-end-encryption", 8: "suite-and-building-blocks", 12: "streams", 13: "signed-events", 15: "evidence", 16: "access", 17: "search", 18: "jobs", 19: "notifications", 20: "privacy", 21: "limits", 22: "digital-credentials", 23: "federation-and-provisioning", 24: "administration-configuration-modules", 25: "stores-and-modes" };
-  // in kernoid's code, but not in its public repository or on crates.io yet (22 December 2026): named, not linked
-  const PENDING = { kpr: [23, 24, 25], crates: ["kernoid-db", "kernoid-http"] };
+  // new names of crates, on crates.io only as an empty placeholder until the next release (26 December 2026): named, not linked
+  const PENDING = { kpr: [], crates: ["kernoid-core", "aktujo-service", "omaflake-client", "omaflake-vm"] };
   const FIPS = { "180-4": "180-4/upd1/final", "186-5": "186-5/final", 197: "197/final", 202: "202/final", 203: "203/final", 204: "204/final" };
   function spec(s) {
     if (Array.isArray(s)) return link(s[0], s[1]);

@@ -14,7 +14,7 @@ STACK.cloud([
   { area: "Working together", needs: [
     { need: "Email", by: ["mail"], state: "built" },
     { need: "Calendars and contacts", by: ["groupware"], state: "built" },
-    { need: "Tasks", by: ["tasks"], state: "planned" },
+    { need: "Tasks", by: ["tasks"], state: "built" },
     { need: "Project management", by: [], state: "planned", note: "a project of our own", until: "issues in plektaro, tasks in kernoid" },
     { need: "Files", by: ["storage"], state: "built" },
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
@@ -44,7 +44,7 @@ STACK.cloud([
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
     { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes; librotenado not yet" },
     { need: "Evidence that lasts", by: ["evidence", "timestamps"], state: "partial" },
-    { need: "Export, erasure, retention", by: ["privacy"], state: "partial" },
+    { need: "Export, erasure, retention", by: ["privacy"], state: "built" },
     { need: "Independent security audit", by: [], state: "planned", note: "kernoid says so itself: none yet" },
   ] },
   { area: "Running it", needs: [
@@ -52,7 +52,7 @@ STACK.cloud([
     { need: "Moving between providers", by: ["cloud-moves", "cloud-adapters"], state: "planned" },
     { need: "Device management", by: ["uflosc", "omaflake"], with: [["NanoMDM", "https://github.com/micromdm/nanomdm"]], state: "planned", note: "grows out of uflosc and omaflake", until: "NanoMDM, for Apple devices only" },
     { need: "Monitoring", by: ["metrics", "otel", "uflosc"], state: "partial", note: "kernoid gives metrics today; uflosc gets a dashboard of its own, and an open interface for metrics and logs for whoever prefers other tools" },
-    { need: "Limits and quotas", by: ["limits"], state: "planned", note: "storage quotas exist" },
+    { need: "Limits and quotas", by: ["limits"], state: "partial", note: "storage, recipients and requests today" },
     { need: "Backup", by: ["uflosc"], with: [["pgBackRest", "https://pgbackrest.org/"], ["rclone", "https://rclone.org/"]], state: "planned", note: "part of uflosc and of device management", until: "pgBackRest for PostgreSQL, rclone for the object storage" },
   ] },
 ]);

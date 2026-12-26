@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The projects and what each adds of its own. `plans` is what a project is meant to stand on later: drawn dashed, and
 // not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
-// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; versions, crates and aktujo's server mode again on 2026-12-26.
+// spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; all of them again on 2026-12-26: kernoid 0.10.1, aktujo 0.7.0,
+// spezado 0.3.0, librotenado 0.25.0, birdokulo 0.4, verkodo 0.6.1 and plektaro's main branch.
 STACK.project({
   id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.10", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
   text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
@@ -33,23 +34,23 @@ STACK.project({
   uses: ["forge"],
 }, [
   { title: null, bricks: [
-    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "No release yet.", uses: ["git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
+    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "With issues and an import from GitHub. No release yet.", uses: ["git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
   ] },
   { title: null, bricks: [
     { id: "git", name: "Git", kind: "format", text: "Every state of a work, named by its hash and linked to the one before. Everyone who has a copy has the whole history.", how: "Repositories in the new SHA-256 format, too.", specs: [["Git internals", "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"]], uses: ["sha2", "sha1", "deflate"] },
     { id: "git-http", name: "Git over HTTP", kind: "protocol", text: "How clone, fetch and push talk to a server: both sides say what they have, and only the missing part is sent.", how: "Served through the git program itself.", specs: [["Git HTTP protocol", "https://git-scm.com/docs/http-protocol"], ["Git protocol v2", "https://git-scm.com/docs/protocol-v2"]], uses: ["git", "http"] },
     { id: "git-lfs", name: "Git LFS", kind: "protocol", text: "Keeps large files outside the history and leaves only a pointer in it, so that a repository stays quick.", how: "The files lie in kernoid's content-addressed store, in a folder or in S3.", specs: [["Git LFS", "https://github.com/git-lfs/git-lfs/tree/main/docs"]], uses: ["git-http", "blob"] },
     { id: "rules", name: "Rules in the work", kind: "mechanism", text: "Who may change what, and whose approval is needed, stands signed inside the work. Anyone can check it after a clone, without trusting the server.", how: "The server enforces them at every push.", uses: ["signed-events", "checkpoints", "git"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]] },
-    { id: "proposals", name: "Proposals and reviews", kind: "mechanism", text: "Suggest a change, discuss it line by line, approve it, merge it. The approval is signed in the reviewer's browser.", how: "The key stays in the browser; the signing runs as WebAssembly.", uses: ["rules", "git", "wasm"] },
-    { id: "deployments", name: "Signed deployments", kind: "mechanism", text: "Something goes into production only after the named people have signed for exactly this version.", how: "Being built.", uses: ["rules", "ci"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]], state: "partial" },
-    { id: "ci", name: "Automatic checks", kind: "mechanism", text: "Every push starts jobs: build, test, publish. What runs is written in the work itself.", how: "Being built; its queue speaks kernoid's runner protocol.", uses: ["runners", "toml", "git", "xchacha"], crates: ["kernoid-runner"], state: "partial" },
+    { id: "proposals", name: "Proposals and reviews", kind: "mechanism", text: "Suggest a change, discuss it line by line, approve it, merge it. The approval is signed in the reviewer's browser or terminal.", how: "The key stays on their device; in the browser the signing runs as WebAssembly.", uses: ["rules", "git", "wasm"] },
+    { id: "deployments", name: "Signed deployments", kind: "mechanism", text: "Something goes into production only after the named people have signed for exactly this version.", how: "Built, but not released: approvals are signed in the browser, and a job gets its secrets only after them.", uses: ["rules", "ci"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]], state: "partial" },
+    { id: "ci", name: "Automatic checks", kind: "mechanism", text: "Every push starts jobs: build, test, publish. What runs is written in the work itself.", how: "Built, but not released: for pushes and pull requests, on runners of your own, with logs and caches. The queue is kernoid's.", uses: ["runners", "toml", "git", "xchacha"], crates: ["kernoid-runner"], state: "partial" },
     { id: "forge-federation", name: "Federation", kind: "protocol", text: "Working on something that lives on another server, with your own account – as mail has always worked.", how: "An aim of plektaro, not designed yet.", uses: ["signed-events", "http"], state: "planned" },
   ] },
 ]);
 STACK.project({
   id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.3", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
   text: "Accounting for everyone, from private finances to companies: local first, offline, synchronised end-to-end encrypted.",
-  how: "Stands on librotenado today, with a relay of its own. Moving onto kernoid is planned and has not begun.",
+  how: "Stands on librotenado today, with a relay of its own. Version 0.4, which moves onto kernoid, is being built.",
   uses: ["books"], plans: ["identity", "spaces"],
 }, [
   { title: null, bricks: [
@@ -63,21 +64,21 @@ STACK.project({
     { id: "filings", name: "Filing with authorities", kind: "protocol", text: "Tax returns go to the authority through an adapter: a small service of its own for each country.", how: "The interface works; the adapter for the German ELSTER is still missing.", uses: ["reports", "http", "json", "elster"], links: [["librotenado 0007", "https://github.com/librotenado/librotenado/blob/main/spec/0007-filings.md"]], state: "partial" },
     { id: "elster", name: "ELSTER", kind: "protocol", text: "The electronic gate of the German tax offices. Software must use a library of the tax administration (ERiC) to pass through it.", how: "Waits for falkOSS to be founded; ERiC itself is not free software and stays outside.", specs: [["ELSTER for developers", "https://www.elster.de/elsterweb/infoseite/entwickler"]], uses: ["xml", "http"], state: "planned" },
     { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "spezado's own relay, following librotenado.", uses: ["books-encryption", "http"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
+    { id: "books-encryption", name: "Encrypted books", kind: "mechanism", text: "Only the members of a set of books can read it. A list of members, signed and chained, says who that is.", how: "As in librotenado up to 0.24, which leaves this to others since. Classic cryptography, not post-quantum; it goes when the books move into kernoid's spaces.", uses: ["hpke", "xchacha", "ed25519", "hkdf", "jcs"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/v0.24.1/spec/0006-encryption.md"]], crates: ["librotenado"] },
   ] },
 ]);
 STACK.project({
-  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.24", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
+  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.25", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
   text: "One model for bookings, receipts, invoices, reports and filings in Europe, into which existing formats translate and back. Anyone may implement it.",
-  how: "Independent of kernoid: a specification and a library under MIT. Many ideas are related – events, clocks, canonical JSON – but it shares no code with kernoid.",
+  how: "A specification of its own and a library under MIT. Events, clocks and canonical JSON are kernoid's small base library; how books are encrypted and carried is left to whoever uses it.",
   uses: ["accounting-model"],
 }, [
   { title: null, bricks: [
-    { id: "accounting-model", name: "Accounting model", kind: "concept", text: "What books are, independent of country and program: accounts, bookings, documents, parties, reports.", how: "A specification with a reference library in Rust.", uses: ["double-entry", "books-events", "books-encryption", "en16931", "camt", "mt940", "reports", "audit-export"], crates: ["librotenado"], links: [["librotenado spec", "https://github.com/librotenado/librotenado/tree/main/spec"]] },
+    { id: "accounting-model", name: "Accounting model", kind: "concept", text: "What books are, independent of country and program: accounts, bookings, documents, parties, reports.", how: "A specification with a reference library in Rust.", uses: ["double-entry", "books-events", "en16931", "camt", "mt940", "reports", "audit-export"], crates: ["librotenado"], links: [["librotenado spec", "https://github.com/librotenado/librotenado/tree/main/spec"]] },
   ] },
   { title: "Books", bricks: [
     { id: "double-entry", name: "Double entry", kind: "mechanism", text: "Every amount is booked twice, where it comes from and where it goes. The sum is always zero – a check that has worked for over 500 years.", how: "On a harmonised chart of accounts; national ones such as SKR 03 are translations.", links: [["librotenado 0004", "https://github.com/librotenado/librotenado/blob/main/spec/0004-chart-of-accounts.md"]], crates: ["librotenado"] },
     { id: "books-events", name: "Books as events", kind: "mechanism", text: "Nothing is overwritten: a mistake is corrected by a further booking. That is what the law asks of proper books, and it makes merging easy.", how: "A chain of hashes per device.", uses: ["event-sourcing", "jcs", "sha2", "hlc", "uuid"], links: [["librotenado 0002", "https://github.com/librotenado/librotenado/blob/main/spec/0002-events.md"]], crates: ["librotenado"] },
-    { id: "books-encryption", name: "Encrypted books", kind: "mechanism", text: "Only the members of a set of books can read it. A list of members, signed and chained, says who that is.", how: "Classic cryptography for now, not post-quantum yet.", uses: ["hpke", "xchacha", "ed25519", "hkdf", "jcs"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]], crates: ["librotenado"] },
   ] },
   { title: "Invoices", bricks: [
     { id: "en16931", name: "EN 16931", kind: "format", text: "The European norm for what an electronic invoice contains, from the seller to the tax per line. Public bodies must accept it.", how: "Read and written.", specs: [["EN 16931", "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Obtaining+a+copy+of+the+European+standard+on+eInvoicing"]], uses: ["ubl", "cii"], crates: ["librotenado"], links: [["librotenado 0005", "https://github.com/librotenado/librotenado/blob/main/spec/0005-documents.md"]] },
@@ -101,7 +102,7 @@ STACK.project({
   uses: ["geocoding", "map"],
 }, [
   { title: null, bricks: [
-    { id: "geocoding", name: "Geocoding", kind: "concept", text: "From an address to a point on the earth, and back. Behind every “find near me” and every delivery.", how: "All of Germany on a small server.", uses: ["geo-index", "address-data", "osm", "crs", "geojson"], crates: ["birdokulo"], links: [["birdokulo spec", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md"]] },
+    { id: "geocoding", name: "Geocoding", kind: "concept", text: "From an address to a point on the earth, and back. Behind every “find near me” and every delivery.", how: "All of Germany on a small server. Says of any point which municipality, county or protected area it lies in, too.", uses: ["geo-index", "address-data", "osm", "crs", "geojson"], crates: ["birdokulo"], links: [["birdokulo spec", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md"]] },
     { id: "map", name: "Map", kind: "concept", text: "A map of our own, drawn on your graphics card, with buildings in 3D and terrain. No tile server of a third party.", how: "The same engine in the browser and in apps.", uses: ["tiles", "gpu", "osm", "citygml", "terrain", "gis-layers"], crates: ["birdokulo-map"], links: [["birdokulo map", "https://github.com/birdokulo/birdokulo/blob/main/docs/map.md"]] },
   ] },
   { title: "Finding", bricks: [

@@ -10,7 +10,7 @@
 STACK.roadmap({
   quarters: [
     { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code on 22 and 23 December 2026." },
-    { id: "2027-1", label: "Q1 2027", title: "Start", text: "The first quarter of the plan. What is half done gets finished, plektaro has its first release, and uflosc starts its first machines." },
+    { id: "2027-1", label: "Q1 2027", title: "Start", text: "The first quarter of the plan. What is half done gets finished, plektaro has its first release, and uflosc's machines and networks are complete." },
     { id: "2027-2", label: "Q2 2027", title: "Everyday use", text: "Signed apps, push to phones, and the ways to move in from elsewhere." },
     { id: "2027-3", label: "Q3 2027", title: "One suite", text: "spezado moves onto kernoid, uflosc reaches the first provider; the authorities and banks are connected." },
     { id: "2027-4", label: "Q4 2027", title: "Technically complete", text: "Every brick of the plan is in place. No new large parts after this." },
@@ -45,10 +45,10 @@ STACK.roadmap({
     "xbrl": ["2027-4", "writing the E-Bilanz"],
     "reports": ["2027-4", "the E-Bilanz as a file"],
     // uflosc: the order is its roadmap of 23 December 2026, the quarters are proposed like the others
-    "machine-agent": ["2027-1", "more settings than SSH keys; the agent on a host"],
-    "vms": ["2027-1", "starting, stopping and moving machines through omaflake"],
-    "private-net": ["2027-1", "everything after the concept"],
-    "hypervisor": ["2027-2", "everything after the concept"],
+    "machine-agent": ["2027-1", "more settings than SSH keys and networks"],
+    "vms": ["2027-1", "moving machines from one host to another"],
+    "private-net": ["2027-1", "more trials across real hosts; the direct way between machines in one house; IPv6"],
+    "hypervisor": ["2027-2", "more real machines, ARM64 and RISC-V among them; backups"],
     "cloud-adapters": ["2027-3", "the first one, for IONOS"],
     "cloud-moves": ["2027-4", "check, plan, copy and the way back"],
     "uflosc-protocol": ["2027-4", "version 1.0, the public test and a second adapter"],

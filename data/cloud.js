@@ -38,7 +38,7 @@ STACK.cloud([
     { need: "Source code and reviews", by: ["forge"], state: "partial", note: "no release yet" },
     { need: "Automatic builds", by: ["ci", "runners"], state: "partial" },
     { need: "Approved deployments", by: ["deployments"], state: "partial" },
-    { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "planned", until: "those of the hosting provider" },
+    { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "partial", note: "tried on few machines so far", until: "those of the hosting provider" },
   ] },
   { area: "Security and law", needs: [
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },

@@ -144,11 +144,11 @@ STACK.project({
     { id: "lsp", name: "LSP", kind: "protocol", text: "Lets any code editor ask a language for errors, explanations and the place of a definition. One server instead of a plug-in for each editor.", how: "verkodo's language server also shows Lean's verdict.", specs: [["Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"]], uses: ["json"], crates: ["verkodo-lsp", "lsp-server"] },
   ] },
 ]);
-// Read on 2026-12-23 from uflosc's main branch, before its first release, and from its whitepaper 0.7.
+// Read on 2026-12-26 from uflosc's main branch, before its first release, and from its whitepaper 0.7.
 STACK.project({
   id: "uflosc", name: "uflosc", claim: "your own and rented computers", status: "in development", url: "https://uflosc.org", repo: "https://github.com/uflosc/uflosc",
   text: "One way to run every machine and every cloud: your own computers, rented servers and accounts at cloud providers under one interface.",
-  how: "Takes its login, its journal and its signatures from kernoid. So far it plans machines and networks and hears from agents; it starts nothing yet.",
+  how: "Takes its login, its journal and its signatures from kernoid. It plans machines and networks and runs them, on a host with omaflake or as the hypervisor of a bare machine. At its beginning, and tried on few machines so far.",
   uses: ["machines"],
 }, [
   { title: null, bricks: [
@@ -156,12 +156,12 @@ STACK.project({
   ] },
   { title: "Describing", bricks: [
     { id: "cloud-journal", name: "Description and journal", kind: "mechanism", text: "What should run is written down, not clicked together. Every change is one signed entry, so it stays clear who changed what and when.", how: "On kernoid's signed events, in one file and without a database.", uses: ["signed-events", "json"], crates: ["kernoid-core", "kernoid-crypt"], links: [["the server", "https://uflosc.dev/server.html"]] },
-    { id: "machine-agent", name: "Agent", kind: "mechanism", text: "A small program that makes a machine known to its cloud and applies its settings. It asks and never listens, so a machine at home needs no open port.", how: "Both sides sign every message. It only knows a fixed list of tasks – so far, setting SSH keys.", uses: ["hybrid-sig", "http", "ssh"], crates: ["kernoid-crypt"], links: [["the agent", "https://uflosc.dev/agent.html"]], state: "partial" },
+    { id: "machine-agent", name: "Agent", kind: "mechanism", text: "A small program that makes a machine known to its cloud and applies its settings. It asks and never listens, so a machine at home needs no open port.", how: "Both sides sign every message. It only knows a fixed list of tasks: setting SSH keys, and linking a machine into its networks.", uses: ["hybrid-sig", "http", "ssh"], crates: ["kernoid-crypt"], links: [["the agent", "https://uflosc.dev/agent.html"]], state: "partial" },
   ] },
   { title: "Running", bricks: [
-    { id: "vms", name: "Virtual machines", kind: "mechanism", text: "Many computers inside one: each with its own system, separate from the others, started and stopped in moments.", how: "Can be planned in the designer; starting them comes next, first through omaflake. Whether omaflake stays the base for larger hosts is open.", uses: ["disposable-vms", "machine-agent"], links: [["first prototype", "https://uflosc.dev/concept.html#first-prototype"]], state: "planned" },
-    { id: "private-net", name: "Private network", kind: "protocol", text: "Connects machines in different places as if they stood in one room, encrypted from one to the other.", how: "Planned on WireGuard, straight between the machines where possible.", specs: [["WireGuard", "https://www.wireguard.com/papers/wireguard.pdf"]], uses: ["udp", "x25519", "hkdf"], state: "planned" },
-    { id: "hypervisor", name: "Hypervisor", kind: "engine", text: "uflosc as the system of a bare machine: install it, and one server is a cloud.", how: "Planned on KVM, the virtualisation in the Linux kernel. NixOS around it is the candidate, not decided.", uses: ["vms", "kvm"], state: "planned" },
+    { id: "vms", name: "Virtual machines", kind: "mechanism", text: "Many computers inside one: each with its own system, separate from the others, started and stopped in moments.", how: "Planned in the designer or as a text, then made, started and stopped by an agent on the host – with omaflake, or with QEMU on uflosc's hypervisor. Moving them is still missing.", uses: ["disposable-vms", "machine-agent", "qemu"], links: [["the agent on a host", "https://uflosc.dev/host.html"]], state: "partial" },
+    { id: "private-net", name: "Private network", kind: "protocol", text: "Connects machines in different places as if they stood in one room, encrypted from one to the other.", how: "On WireGuard, with rules for who may reach whom. A gateway gives machines web addresses with certificates and answers for them in DNS. Across hosts it is tested in virtual machines only.", specs: [["WireGuard", "https://www.wireguard.com/papers/wireguard.pdf"]], uses: ["udp", "x25519", "hkdf"], links: [["hosts and a gateway", "https://uflosc.dev/hypervisor.html#several-hosts-and-a-gateway"]], state: "partial" },
+    { id: "hypervisor", name: "Hypervisor", kind: "engine", text: "uflosc as the system of a bare machine: install it, and one server is a cloud.", how: "NixOS with KVM and QEMU, installed from a stick, updated and set back. Runs on one real machine with x86-64; on ARM64 and RISC-V in emulated computers only.", uses: ["vms", "kvm", "qemu", "nix"], links: [["the hypervisor", "https://uflosc.dev/hypervisor.html"]], state: "partial" },
   ] },
   { title: "Connecting", bricks: [
     { id: "cloud-adapters", name: "Adapters", kind: "mechanism", text: "Translate between uflosc and the interface of another cloud, so that rented machines stand next to your own. Anyone can write one.", how: "Planned, with IONOS first; one for the European interface SECA is meant to follow. Each runs apart and gets only its own provider's key.", specs: [["SECA", "https://github.com/eu-sovereign-cloud/spec"]], uses: ["uflosc-protocol", "http"], state: "planned" },
@@ -173,11 +173,11 @@ STACK.project({
 STACK.project({
   id: "omaflake", name: "omaflake", claim: "disposable virtual machines", status: "alpha 0.9", url: "https://omaflake.app", repo: "https://github.com/omaflake/omaflake",
   text: "Clean NixOS and macOS machines on a Mac or a Linux computer, one click away – and thrown away just as easily.",
-  how: "Independent of kernoid, for one person's computer. uflosc is to start its first machines through it. The apps are native, SwiftUI on the Mac and Rust on Linux.",
+  how: "Independent of kernoid, for one person's computer. uflosc can run its machines through it. The apps are native, SwiftUI on the Mac and Rust on Linux.",
   uses: ["disposable-vms"],
 }, [
   { title: null, bricks: [
-    { id: "disposable-vms", name: "Disposable machines", kind: "concept", text: "A computer inside the computer, for trying, working or testing. Reset throws away what happened in it and starts over from the image.", how: "NixOS on Linux, NixOS and macOS on a Mac. A module that brings uflosc's agent into these machines is being prepared.", uses: ["vm-recipes", "vm-images", "qemu", "apple-vz", "guest-agent", "json-rpc", "ssh"], crates: ["omaflake", "omaflake-vm"], links: [["omaflake.dev", "https://omaflake.dev"], ["design", "https://omaflake.dev/spec/"]] },
+    { id: "disposable-vms", name: "Disposable machines", kind: "concept", text: "A computer inside the computer, for trying, working or testing. Reset throws away what happened in it and starts over from the image.", how: "NixOS on Linux, NixOS and macOS on a Mac. A module from the catalog brings uflosc's agent into these machines.", uses: ["vm-recipes", "vm-images", "qemu", "apple-vz", "guest-agent", "json-rpc", "ssh"], crates: ["omaflake", "omaflake-vm"], links: [["omaflake.dev", "https://omaflake.dev"], ["design", "https://omaflake.dev/spec/"]] },
   ] },
   { title: "Describing", bricks: [
     { id: "vm-recipes", name: "Recipes", kind: "mechanism", text: "A short text says what is in a machine: the system, the programs, how it looks. The same recipe gives the same machine everywhere.", how: "Built with Nix; on a Mac's guests through nix-darwin. An open catalog collects them, and anyone can run one of their own.", uses: ["nix", "toml"], links: [["writing recipes", "https://omaflake.dev/recipes/"], ["catalog", "https://github.com/omaflake/catalog"]] },
@@ -185,7 +185,7 @@ STACK.project({
   ] },
   { title: "Running", bricks: [
     { id: "qemu", name: "QEMU", kind: "engine", text: "Plays the part of a computer: disk, network card, screen, sound. The best-known free program for virtual machines.", how: "Runs the NixOS machines; on a Mac in a build of our own with 3D graphics.", specs: [["QEMU", "https://www.qemu.org/docs/master/"]], uses: ["kvm", "virtio", "vm-images"] },
-    { id: "kvm", name: "KVM", kind: "engine", text: "The part of the Linux kernel that lets a virtual machine use the processor directly, at nearly full speed.", how: "Under omaflake on Linux today, and under uflosc's hypervisor later.", specs: [["KVM", "https://docs.kernel.org/virt/kvm/index.html"]] },
+    { id: "kvm", name: "KVM", kind: "engine", text: "The part of the Linux kernel that lets a virtual machine use the processor directly, at nearly full speed.", how: "Under omaflake on Linux, and under uflosc's hypervisor.", specs: [["KVM", "https://docs.kernel.org/virt/kvm/index.html"]] },
     { id: "apple-vz", name: "Apple Virtualization", kind: "engine", text: "Apple’s own framework for virtual machines on a Mac – the one that macOS itself can run in.", how: "Runs the macOS machines, at most two at a time: Apple's limit.", specs: [["Apple", "https://developer.apple.com/documentation/virtualization"]], uses: ["virtio", "vm-images"], links: [["macOS guests", "https://omaflake.dev/macos-base/"]] },
     { id: "virtio", name: "virtio", kind: "protocol", text: "A common language between a virtual machine and its host, so that disks and network cards need not be imitated in every detail.", how: "For disk, network, graphics and shared folders, with QEMU and on the Mac.", specs: [["virtio 1.3", "https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html"]] },
   ] },

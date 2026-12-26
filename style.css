@@ -81,6 +81,12 @@ ul { list-style: none; }
 .framework .area { position: relative; }
 .framework .area + .area::before { content: "→"; position: absolute; left: -17px; top: 26px; color: var(--steel); font: 13px var(--mono); }
 .foundation .areas { grid-template-columns: 1.7fr 1.1fr 1fr .8fr; gap: 22px; }
+/* the fifth area lies beside the long first one, below the three short ones */
+@media (min-width: 1241px) {
+  .foundation .areas { grid-template-rows: auto 1fr; }
+  .foundation .area:first-child { grid-row: span 2; }
+  .foundation .area:nth-child(5) { grid-column: 2 / -1; }
+}
 .slabhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 10px; }
 .slabhead h2 { font: 700 16px var(--mono); }
 .slabhead p { color: var(--reed); font-size: 13px; max-width: 80ch; }

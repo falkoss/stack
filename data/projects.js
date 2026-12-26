@@ -34,7 +34,7 @@ STACK.project({
   uses: ["forge"],
 }, [
   { title: null, bricks: [
-    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "With issues and an import from GitHub. No release yet.", uses: ["git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
+    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "With issues and an import from GitHub. No release yet.", uses: ["nix", "git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
   ] },
   { title: null, bricks: [
     { id: "git", name: "Git", kind: "format", text: "Every state of a work, named by its hash and linked to the one before. Everyone who has a copy has the whole history.", how: "Repositories in the new SHA-256 format, too.", specs: [["Git internals", "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"]], uses: ["sha2", "sha1", "deflate"] },
@@ -51,7 +51,7 @@ STACK.project({
   id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.3", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
   text: "Accounting for everyone, from private finances to companies: local first, offline, synchronised end-to-end encrypted.",
   how: "Stands on librotenado today, with a relay of its own. Version 0.4, which moves onto kernoid, is being built.",
-  uses: ["books"], plans: ["identity", "spaces"],
+  uses: ["books", "oci"], plans: ["identity", "spaces"],
 }, [
   { title: null, bricks: [
     { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "invoicing", "filings", "books-sync", "sqlite"], crates: [] },
@@ -99,7 +99,7 @@ STACK.project({
   id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.4", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
   text: "Finds addresses and draws maps on your own server, from official data and OpenStreetMap. No address goes to a third party.",
   how: "Independent of kernoid: public data, one program and one file, no accounts and no database.",
-  uses: ["geocoding", "map"],
+  uses: ["geocoding", "map", "oci"],
 }, [
   { title: null, bricks: [
     { id: "geocoding", name: "Geocoding", kind: "concept", text: "From an address to a point on the earth, and back. Behind every “find near me” and every delivery.", how: "All of Germany on a small server. Says of any point which municipality, county or protected area it lies in, too.", uses: ["geo-index", "address-data", "osm", "crs", "geojson"], crates: ["birdokulo"], links: [["birdokulo spec", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md"]] },
@@ -185,10 +185,7 @@ STACK.project({
     { id: "vm-images", name: "Disk images", kind: "format", text: "A whole disk in one file. The image itself never changes; each machine only writes down what differs from it.", how: "qcow2 for NixOS; for macOS a clone made by the Mac's file system.", specs: [["qcow2", "https://www.qemu.org/docs/master/interop/qcow2.html"]] },
   ] },
   { title: "Running", bricks: [
-    { id: "qemu", name: "QEMU", kind: "engine", text: "Plays the part of a computer: disk, network card, screen, sound. The best-known free program for virtual machines.", how: "Runs the NixOS machines; on a Mac in a build of our own with 3D graphics.", specs: [["QEMU", "https://www.qemu.org/docs/master/"]], uses: ["kvm", "virtio", "vm-images"] },
-    { id: "kvm", name: "KVM", kind: "engine", text: "The part of the Linux kernel that lets a virtual machine use the processor directly, at nearly full speed.", how: "Under omaflake on Linux, and under uflosc's hypervisor.", specs: [["KVM", "https://docs.kernel.org/virt/kvm/index.html"]] },
     { id: "apple-vz", name: "Apple Virtualization", kind: "engine", text: "Apple’s own framework for virtual machines on a Mac – the one that macOS itself can run in.", how: "Runs the macOS machines, at most two at a time: Apple's limit.", specs: [["Apple", "https://developer.apple.com/documentation/virtualization"]], uses: ["virtio", "vm-images"], links: [["macOS guests", "https://omaflake.dev/macos-base/"]] },
-    { id: "virtio", name: "virtio", kind: "protocol", text: "A common language between a virtual machine and its host, so that disks and network cards need not be imitated in every detail.", how: "For disk, network, graphics and shared folders, with QEMU and on the Mac.", specs: [["virtio 1.3", "https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html"]] },
   ] },
   { title: "Connecting", bricks: [
     { id: "json-rpc", name: "JSON-RPC", kind: "protocol", text: "Calls a function in another program: a name and its arguments go over as JSON, the result comes back the same way.", how: "How the apps, the terminal and scripts reach omaflake's core, on this computer only.", specs: [["JSON-RPC 2.0", "https://www.jsonrpc.org/specification"]], uses: ["json"], crates: ["omaflake-client"], links: [["core API", "https://omaflake.dev/api/"]] },

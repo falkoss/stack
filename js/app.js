@@ -91,7 +91,7 @@
       h("div", { class: "beside" }, projectBlock(by.birdokulo), projectBlock(by.verkodo)),
       ["kernoid", "librotenado"].map((id) => projectBlock(by[id])),
       wideSlab("framework", "framework", "How every program here is built: one core in Rust, everything else around it."),
-      wideSlab("foundation", "foundation", "What the internet and every computer already agree on. All projects stand on it."));
+      wideSlab("foundation", "foundation", "What the internet agrees on, and the systems of others underneath. All projects stand on it."));
     stage.replaceChildren(map);
     map.append(svg("svg", { class: "lines", "aria-hidden": "true" }));
   }

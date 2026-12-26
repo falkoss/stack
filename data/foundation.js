@@ -106,4 +106,18 @@ STACK.slab("foundation", [
       ] },
     ],
   },
+  {
+    id: "systems", title: "Systems and machines", groups: [
+      { title: "Delivering programs", bricks: [
+        { id: "nix", name: "Nix", kind: "engine", text: "Describes a whole system in text and builds the same one from it every time. Going back is one command.", how: "Every recipe of omaflake is built with it, uflosc's hypervisor is a NixOS, and kernoid and plektaro bring modules for it.", specs: [["nixos.org", "https://nix.dev/manual/nix/latest/"]] },
+        { id: "oci", name: "Containers", kind: "format", text: "A program with all it needs in one image that starts the same everywhere – the unit in which servers are delivered today.", how: "One way to run kernoid, spezado, birdokulo and notenwart, and what runners start jobs in.", specs: [["OCI Image Spec", "https://github.com/opencontainers/image-spec"]], uses: ["json", "deflate"] },
+        { id: "kubernetes", name: "Kubernetes", kind: "engine", text: "Runs containers on many machines, restarts what fails and updates without interruption.", how: "For large set-ups of kernoid: an operator installs and upgrades it.", specs: [["kubernetes.io", "https://kubernetes.io/docs/concepts/"]], uses: ["oci"], crates: ["kube"], kpr: [24] },
+      ] },
+      { title: "Virtual machines", bricks: [
+        { id: "qemu", name: "QEMU", kind: "engine", text: "Plays the part of a computer: disk, network card, screen, sound. The best-known free program for virtual machines.", how: "Runs omaflake's NixOS machines, on a Mac in a build of our own with 3D graphics, and the machines on uflosc's hypervisor.", specs: [["QEMU", "https://www.qemu.org/docs/master/"]], uses: ["kvm", "virtio"] },
+        { id: "kvm", name: "KVM", kind: "engine", text: "The part of the Linux kernel that lets a virtual machine use the processor directly, at nearly full speed.", how: "Under omaflake on Linux, and under uflosc's hypervisor.", specs: [["KVM", "https://docs.kernel.org/virt/kvm/index.html"]] },
+        { id: "virtio", name: "virtio", kind: "protocol", text: "A common language between a virtual machine and its host, so that disks and network cards need not be imitated in every detail.", how: "For disk, network, graphics and shared folders, with QEMU and on the Mac.", specs: [["virtio 1.3", "https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html"]] },
+      ] },
+    ],
+  },
 ]);

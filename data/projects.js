@@ -2,15 +2,16 @@
 // The projects and what each adds of its own. `plans` is what a project is meant to stand on later: drawn dashed, and
 // not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
 // spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; all of them again on 2026-12-26: kernoid 0.10.1, aktujo 0.7.0,
-// spezado 0.3.0, librotenado 0.25.0, birdokulo 0.4, verkodo 0.6.1 and plektaro's main branch.
+// spezado 0.3.0, librotenado 0.25.0, birdokulo 0.4, verkodo 0.6.1 and plektaro's main branch. What their changelogs say
+// since, on 2026-12-28: kernoid 0.12.0, aktujo 0.8.0, librotenado 0.26.0, and the main branches of the others.
 STACK.project({
-  id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.10", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
+  id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.12", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
   text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
   how: "The other programs take logins, encrypted spaces, storage and signed events from here instead of building them again.",
-  uses: ["identity", "mail", "groupware", "storage", "spaces", "blocks", "operation"],
+  uses: ["identity", "mail", "groupware", "storage", "spaces", "blocks", "operation", "pdf"],
 });
 STACK.project({
-  id: "aktujo", name: "aktujo", claim: "documents", status: "0.7", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
+  id: "aktujo", name: "aktujo", claim: "documents", status: "0.8", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
   text: "The life of a document: scan, read, label, keep every version, find, share – end-to-end encrypted.",
   how: "Stands on kernoid since 0.5: every document is a stream in an encrypted space, and a kernoid is its relay. A server for many people signs them in with kernoid's identity, built in, or at another OpenID provider.",
   uses: ["documents", "identity"], plans: ["evidence", "access"],
@@ -20,7 +21,7 @@ STACK.project({
   ] },
   { title: null, bricks: [
     { id: "doc-kinds", name: "Kinds and rules", kind: "mechanism", text: "What an invoice, a contract or a certificate looks like, and where its date stands, is data – not program code. Everyone can add kinds.", how: "aktujo suggests, a person confirms. Templates come from an open catalogue.", uses: ["json"], crates: ["aktujo-rules"], links: [["aktujo RFC 0005", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0005-pure-core.md"]] },
-    { id: "pdf", name: "PDF", kind: "format", text: "A page that looks the same everywhere, with text, fonts and images inside – and room for attachments and signatures.", how: "Read and drawn in pure Rust.", specs: [["ISO 32000-2", "https://pdfa.org/resource/iso-32000-2/"]], uses: ["deflate"], crates: ["hayro", "krilla", "lopdf"] },
+    { id: "pdf", name: "PDF", kind: "format", text: "A page that looks the same everywhere, with text, fonts and images inside – and room for attachments and signatures.", how: "Read and drawn in pure Rust, with hayro: in aktujo, and since 0.12 in kernoid's apps.", specs: [["ISO 32000-2", "https://pdfa.org/resource/iso-32000-2/"]], uses: ["deflate"], crates: ["hayro", "krilla", "lopdf"] },
     { id: "ocr", name: "Text recognition", kind: "mechanism", text: "Turns the picture of a page into text, with two small neural networks: one finds the lines, one reads them.", how: "Runs on your own device; no page goes to a cloud.", specs: [["PaddleOCR", "https://github.com/PaddlePaddle/PaddleOCR"], ["ONNX", "https://onnx.ai/onnx/"]], uses: ["scan"], crates: ["aktujo-extract", "tract-onnx"], links: [["aktujo RFC 0003", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0003-recognition.md"]] },
     { id: "scan", name: "Improving scans", kind: "mechanism", text: "Finds the edges of a page in a photo, straightens it and lifts the writing from the background.", how: "Before reading, and for keeping.", crates: ["aktujo-scan"] },
     { id: "approvals", name: "Approval steps", kind: "mechanism", text: "A checks, B approves, C signs: a document walks through its stations, and every step is recorded.", how: "In aktujo's plan, not designed yet.", uses: ["signed-events", "jobs", "notify"], state: "planned" },
@@ -68,7 +69,7 @@ STACK.project({
   ] },
 ]);
 STACK.project({
-  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.25", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
+  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.26", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
   text: "One model for bookings, receipts, invoices, reports and filings in Europe, into which existing formats translate and back. Anyone may implement it.",
   how: "A specification of its own and a library under MIT. Events, clocks and canonical JSON are kernoid's small base library; how books are encrypted and carried is left to whoever uses it.",
   uses: ["accounting-model"],

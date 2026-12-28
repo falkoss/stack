@@ -110,7 +110,7 @@ STACK.slab("foundation", [
     id: "systems", title: "Systems and machines", groups: [
       { title: "Delivering programs", bricks: [
         { id: "nix", name: "Nix", kind: "engine", text: "Describes a whole system in text and builds the same one from it every time. Going back is one command.", how: "Every recipe of omaflake is built with it, uflosc's hypervisor is a NixOS, and kernoid and plektaro bring modules for it.", specs: [["nixos.org", "https://nix.dev/manual/nix/latest/"]] },
-        { id: "oci", name: "Containers", kind: "format", text: "A program with all it needs in one image that starts the same everywhere – the unit in which servers are delivered today.", how: "One way to run kernoid, spezado, birdokulo and notenwart, and what runners start jobs in.", specs: [["OCI Image Spec", "https://github.com/opencontainers/image-spec"]], uses: ["json", "deflate"] },
+        { id: "oci", name: "Containers", kind: "format", text: "A program with all it needs in one image that starts the same everywhere – the unit in which servers are delivered today.", how: "One way to run kernoid, plektaro, spezado, birdokulo and notenwart, and what runners start jobs in.", specs: [["OCI Image Spec", "https://github.com/opencontainers/image-spec"]], uses: ["json", "deflate"] },
         { id: "kubernetes", name: "Kubernetes", kind: "engine", text: "Runs containers on many machines, restarts what fails and updates without interruption.", how: "For large set-ups of kernoid: an operator installs and upgrades it.", specs: [["kubernetes.io", "https://kubernetes.io/docs/concepts/"]], uses: ["oci"], crates: ["kube"], kpr: [24] },
       ] },
       { title: "Virtual machines", bricks: [

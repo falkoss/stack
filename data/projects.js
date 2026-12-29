@@ -3,7 +3,8 @@
 // not counted as used. Read on 2026-12-22 from kernoid 0.9.0, aktujo 0.5.0, plektaro (before its first release),
 // spezado 0.3.0, librotenado 0.24 and birdokulo 0.3.1; all of them again on 2026-12-26: kernoid 0.10.1, aktujo 0.7.0,
 // spezado 0.3.0, librotenado 0.25.0, birdokulo 0.4, verkodo 0.6.1 and plektaro's main branch. What their changelogs say
-// since, on 2026-12-28: kernoid 0.12.0, aktujo 0.8.0, librotenado 0.26.0, and the main branches of the others.
+// since, on 2026-12-29: kernoid 0.12.0, aktujo 0.10.0, librotenado 0.27.1, spezado 0.4.2, plektaro 0.1.0, birdokulo 0.5.0
+// and verkodo 0.7.0.
 STACK.project({
   id: "kernoid", name: "kernoid", claim: "identity, mail, storage – the core", status: "pre-release 0.12", url: "https://kernoid.org", repo: "https://github.com/kernoid/kernoid",
   text: "One system for an organisation's core: an account is at the same time the mailbox, the login for every program and the owner of files. Self-hosted, in Rust.",
@@ -11,17 +12,16 @@ STACK.project({
   uses: ["identity", "mail", "groupware", "storage", "spaces", "blocks", "operation", "pdf"],
 });
 STACK.project({
-  id: "aktujo", name: "aktujo", claim: "documents", status: "0.8", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
+  id: "aktujo", name: "aktujo", claim: "documents", status: "0.10", url: "https://aktujo.org", repo: "https://github.com/aktujo/aktujo",
   text: "The life of a document: scan, read, label, keep every version, find, share – end-to-end encrypted.",
   how: "Stands on kernoid since 0.5: every document is a stream in an encrypted space, and a kernoid is its relay. A server for many people signs them in with kernoid's identity, built in, or at another OpenID provider.",
-  uses: ["documents", "identity"], plans: ["evidence", "access"],
+  uses: ["documents", "identity", "oci"], plans: ["evidence", "access"],
 }, [
   { title: null, bricks: [
     { id: "documents", name: "Documents", kind: "concept", text: "A document is more than a file: it has versions, a kind, fields, text that was read from it, and a history of every step.", how: "One encrypted stream per document.", uses: ["spaces", "doc-kinds", "ocr", "scan", "pdf", "sqlcipher", "fts", "approvals", "pades"], crates: ["aktujo-core", "aktujo-service"], links: [["aktujo RFC 0012", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0012-on-kernoid.md"]] },
   ] },
   { title: null, bricks: [
     { id: "doc-kinds", name: "Kinds and rules", kind: "mechanism", text: "What an invoice, a contract or a certificate looks like, and where its date stands, is data – not program code. Everyone can add kinds.", how: "aktujo suggests, a person confirms. Templates come from an open catalogue.", uses: ["json"], crates: ["aktujo-rules"], links: [["aktujo RFC 0005", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0005-pure-core.md"]] },
-    { id: "pdf", name: "PDF", kind: "format", text: "A page that looks the same everywhere, with text, fonts and images inside – and room for attachments and signatures.", how: "Read and drawn in pure Rust, with hayro: in aktujo, and since 0.12 in kernoid's apps.", specs: [["ISO 32000-2", "https://pdfa.org/resource/iso-32000-2/"]], uses: ["deflate"], crates: ["hayro", "krilla", "lopdf"] },
     { id: "ocr", name: "Text recognition", kind: "mechanism", text: "Turns the picture of a page into text, with two small neural networks: one finds the lines, one reads them.", how: "Runs on your own device; no page goes to a cloud.", specs: [["PaddleOCR", "https://github.com/PaddlePaddle/PaddleOCR"], ["ONNX", "https://onnx.ai/onnx/"]], uses: ["scan"], crates: ["aktujo-extract", "tract-onnx"], links: [["aktujo RFC 0003", "https://github.com/aktujo/aktujo/blob/main/docs/rfc/0003-recognition.md"]] },
     { id: "scan", name: "Improving scans", kind: "mechanism", text: "Finds the edges of a page in a photo, straightens it and lifts the writing from the background.", how: "Before reading, and for keeping.", crates: ["aktujo-scan"] },
     { id: "approvals", name: "Approval steps", kind: "mechanism", text: "A checks, B approves, C signs: a document walks through its stations, and every step is recorded.", how: "In aktujo's plan, not designed yet.", uses: ["signed-events", "jobs", "notify"], state: "planned" },
@@ -29,13 +29,13 @@ STACK.project({
   ] },
 ]);
 STACK.project({
-  id: "plektaro", name: "plektaro", claim: "works and approvals", status: "in development", url: "https://plektaro.github.io/website/", repo: "https://github.com/plektaro/plektaro",
+  id: "plektaro", name: "plektaro", claim: "works and approvals", status: "early 0.1", url: "https://plektaro.github.io/website/", repo: "https://github.com/plektaro/plektaro",
   text: "The shared memory of a work – code, text, data: its branches, merges and signed approvals, kept inside the work itself.",
   how: "Takes logins, signed events, storage for large files and the protocol for build runners from kernoid.",
-  uses: ["forge"],
+  uses: ["forge", "oci"],
 }, [
   { title: null, bricks: [
-    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "With issues and an import from GitHub. No release yet.", uses: ["nix", "git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
+    { id: "forge", name: "Forge", kind: "concept", text: "The place where a work comes together: history, proposals, reviews, rules and automatic checks. What GitHub does, self-hosted.", how: "With issues and an import from GitHub. First released in December 2026, and hardly tried in production.", uses: ["nix", "git", "git-http", "ssh", "git-lfs", "proposals", "rules", "deployments", "ci", "oidc", "sqlite", "postgres", "forge-federation"], crates: ["kernoid-auth"] },
   ] },
   { title: null, bricks: [
     { id: "git", name: "Git", kind: "format", text: "Every state of a work, named by its hash and linked to the one before. Everyone who has a copy has the whole history.", how: "Repositories in the new SHA-256 format, too.", specs: [["Git internals", "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"]], uses: ["sha2", "sha1", "deflate"] },
@@ -43,33 +43,33 @@ STACK.project({
     { id: "git-lfs", name: "Git LFS", kind: "protocol", text: "Keeps large files outside the history and leaves only a pointer in it, so that a repository stays quick.", how: "The files lie in kernoid's content-addressed store, in a folder or in S3.", specs: [["Git LFS", "https://github.com/git-lfs/git-lfs/tree/main/docs"]], uses: ["git-http", "blob"] },
     { id: "rules", name: "Rules in the work", kind: "mechanism", text: "Who may change what, and whose approval is needed, stands signed inside the work. Anyone can check it after a clone, without trusting the server.", how: "The server enforces them at every push.", uses: ["signed-events", "checkpoints", "git"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]] },
     { id: "proposals", name: "Proposals and reviews", kind: "mechanism", text: "Suggest a change, discuss it line by line, approve it, merge it. The approval is signed in the reviewer's browser or terminal.", how: "The key stays on their device; in the browser the signing runs as WebAssembly.", uses: ["rules", "git", "wasm"] },
-    { id: "deployments", name: "Signed deployments", kind: "mechanism", text: "Something goes into production only after the named people have signed for exactly this version.", how: "Built, but not released: approvals are signed in the browser, and a job gets its secrets only after them.", uses: ["rules", "ci"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]], state: "partial" },
-    { id: "ci", name: "Automatic checks", kind: "mechanism", text: "Every push starts jobs: build, test, publish. What runs is written in the work itself.", how: "Built, but not released: for pushes and pull requests, on runners of your own, with logs and caches. The queue is kernoid's.", uses: ["runners", "toml", "git", "xchacha"], crates: ["kernoid-runner"], state: "partial" },
+    { id: "deployments", name: "Signed deployments", kind: "mechanism", text: "Something goes into production only after the named people have signed for exactly this version.", how: "Approvals are signed in the browser, and a job gets its secrets only after them.", uses: ["rules", "ci"], links: [["plektaro RFC 0001", "https://github.com/plektaro/plektaro/blob/main/rfcs/0001-events-and-rules.md"]] },
+    { id: "ci", name: "Automatic checks", kind: "mechanism", text: "Every push starts jobs: build, test, publish. What runs is written in the work itself.", how: "For pushes and pull requests, on runners of your own, with logs and caches. The queue is kernoid's.", uses: ["runners", "toml", "git", "xchacha"], crates: ["kernoid-runner"] },
     { id: "forge-federation", name: "Federation", kind: "protocol", text: "Working on something that lives on another server, with your own account – as mail has always worked.", how: "An aim of plektaro, not designed yet.", uses: ["signed-events", "http"], state: "planned" },
   ] },
 ]);
 STACK.project({
-  id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.3", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
+  id: "spezado", name: "spezado", claim: "accounting", status: "preview 0.4", url: "https://spezado.app", repo: "https://github.com/spezado/spezado",
   text: "Accounting for everyone, from private finances to companies: local first, offline, synchronised end-to-end encrypted.",
-  how: "Stands on librotenado today, with a relay of its own. Version 0.4, which moves onto kernoid, is being built.",
-  uses: ["books", "oci"], plans: ["identity", "spaces"],
+  how: "Its data follows librotenado. Since 0.4 it stands on kernoid for encrypted spaces, their relay and storage, and reads receipts with aktujo.",
+  uses: ["books", "spaces", "oidc", "desktop", "oci"],
 }, [
   { title: null, bricks: [
-    { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "invoicing", "filings", "books-sync", "sqlite"], crates: [] },
+    { id: "books", name: "Bookkeeping", kind: "concept", text: "From the bank statement to the tax return: import, book, match, invoice, report, close the year.", how: "The first program that speaks librotenado.", uses: ["accounting-model", "law-modules", "bank-import", "receipts", "invoicing", "filings", "books-sync", "sqlcipher"], crates: ["spezado"] },
   ] },
   { title: null, bricks: [
     { id: "bank-import", name: "Bank statements", kind: "mechanism", text: "Reads what the bank delivers and proposes the booking for each entry, learning from earlier ones.", how: "From files so far.", uses: ["camt", "mt940", "fints"], state: "partial" },
+    { id: "receipts", name: "Reading receipts", kind: "mechanism", text: "A photo or a PDF of a receipt becomes a proposed booking: who issued it, when, how much, and the tax in it.", how: "With aktujo's text recognition, on the device. A person checks each proposal.", uses: ["ocr", "doc-kinds", "pdf"], crates: ["aktujo-service"] },
     { id: "fints", name: "FinTS", kind: "protocol", text: "The interface of German banks for account statements and transfers, straight from a program.", how: "A placeholder: the registration is open to falkOSS only once it is founded.", specs: [["FinTS", "https://www.fints.org/de/spezifikation"]], uses: ["http"], state: "planned" },
-    { id: "invoicing", name: "Writing invoices", kind: "mechanism", text: "Invoices that people can read and machines can process, numbered without gaps.", how: "As XRechnung, or as a PDF with the data inside.", uses: ["xrechnung", "zugferd"], crates: ["krilla"] },
-    { id: "law-modules", name: "Law as modules", kind: "mechanism", text: "What a country's law demands is a module: accounts, tax codes, reports, deadlines, each with the time it applied.", how: "Germany first. The mappings have not been reviewed by tax advisers yet.", uses: ["reports"], links: [["spezado design", "https://github.com/spezado/spezado/blob/main/docs/spec.md"]] },
+    { id: "invoicing", name: "Writing invoices", kind: "mechanism", text: "Invoices that people can read and machines can process, numbered without gaps.", how: "As XRechnung, or as a PDF with the data inside.", uses: ["xrechnung", "zugferd", "pdf"], crates: ["krilla"] },
+    { id: "law-modules", name: "Law as modules", kind: "mechanism", text: "What a country's law demands is a module: accounts, tax codes, reports, deadlines, each with the time it applied.", how: "Germany first, with payroll and the taxes on profit. The mappings have not been reviewed by tax advisers yet.", uses: ["reports"], links: [["spezado design", "https://github.com/spezado/spezado/blob/main/docs/spec.md"]] },
     { id: "filings", name: "Filing with authorities", kind: "protocol", text: "Tax returns go to the authority through an adapter: a small service of its own for each country.", how: "The interface works; the adapter for the German ELSTER is still missing.", uses: ["reports", "http", "json", "elster"], links: [["librotenado 0007", "https://github.com/librotenado/librotenado/blob/main/spec/0007-filings.md"]], state: "partial" },
     { id: "elster", name: "ELSTER", kind: "protocol", text: "The electronic gate of the German tax offices. Software must use a library of the tax administration (ERiC) to pass through it.", how: "Waits for falkOSS to be founded; ERiC itself is not free software and stays outside.", specs: [["ELSTER for developers", "https://www.elster.de/elsterweb/infoseite/entwickler"]], uses: ["xml", "http"], state: "planned" },
-    { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "spezado's own relay, following librotenado.", uses: ["books-encryption", "http"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
-    { id: "books-encryption", name: "Encrypted books", kind: "mechanism", text: "Only the members of a set of books can read it. A list of members, signed and chained, says who that is.", how: "As in librotenado up to 0.24, which leaves this to others since. Classic cryptography, not post-quantum; it goes when the books move into kernoid's spaces.", uses: ["hpke", "xchacha", "ed25519", "hkdf", "jcs"], links: [["librotenado 0006", "https://github.com/librotenado/librotenado/blob/v0.24.1/spec/0006-encryption.md"]], crates: ["librotenado"] },
+    { id: "books-sync", name: "Sync of books", kind: "mechanism", text: "Laptop, phone and tax adviser share the same books. The relay in between sees only sealed envelopes.", how: "Each set of books is one of kernoid's encrypted spaces, carried by kernoid's relay.", uses: ["spaces", "relay"], crates: ["kernoid-spaces", "kernoid-relay"], links: [["synchronisation", "https://spezado.dev/sync.html"], ["librotenado 0006", "https://github.com/librotenado/librotenado/blob/main/spec/0006-encryption.md"]] },
   ] },
 ]);
 STACK.project({
-  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.26", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
+  id: "librotenado", name: "librotenado", claim: "a protocol for accounting data", status: "draft 0.27", url: "https://librotenado.org", repo: "https://github.com/librotenado/librotenado",
   text: "One model for bookings, receipts, invoices, reports and filings in Europe, into which existing formats translate and back. Anyone may implement it.",
   how: "A specification of its own and a library under MIT. Events, clocks and canonical JSON are kernoid's small base library; how books are encrypted and carried is left to whoever uses it.",
   uses: ["accounting-model"],
@@ -97,9 +97,9 @@ STACK.project({
   ] },
 ]);
 STACK.project({
-  id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.4", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
+  id: "birdokulo", name: "birdokulo", claim: "addresses and maps", status: "early 0.5", url: "https://birdokulo.org", repo: "https://github.com/birdokulo/birdokulo",
   text: "Finds addresses and draws maps on your own server, from official data and OpenStreetMap. No address goes to a third party.",
-  how: "Independent of kernoid: public data, one program and one file, no accounts and no database.",
+  how: "Needs no kernoid: public data, one program and one file, no accounts and no database. Small libraries of kernoid's kit are in it.",
   uses: ["geocoding", "map", "oci"],
 }, [
   { title: null, bricks: [
@@ -112,7 +112,7 @@ STACK.project({
   ] },
   { title: "Data", bricks: [
     { id: "address-data", name: "Official addresses", kind: "format", text: "The house coordinates of the German states: every house number measured by the surveying office.", how: "Kept apart from other sources, each with its licence.", links: [["birdokulo sources", "https://github.com/birdokulo/birdokulo/blob/main/docs/spec.md#71-sources"]], uses: ["crs"], crates: ["birdokulo-sources"] },
-    { id: "osm", name: "OpenStreetMap", kind: "format", text: "The free map of the world, drawn by volunteers: points, lines and relations with tags.", how: "Read from its compact PBF files.", specs: [["OSM PBF", "https://wiki.openstreetmap.org/wiki/PBF_Format"]], uses: ["protobuf", "deflate"], crates: ["osmpbf"] },
+    { id: "osm", name: "OpenStreetMap", kind: "format", text: "The free map of the world, drawn by volunteers: points, lines and relations with tags.", how: "Read from its compact PBF files.", specs: [["OSM PBF", "https://wiki.openstreetmap.org/wiki/PBF_Format"]], uses: ["protobuf", "deflate"], crates: ["birdokulo-sources"] },
     { id: "citygml", name: "CityGML", kind: "format", text: "Models of whole cities: every building with walls and roof shape, published by the surveying offices.", how: "For the 3D buildings.", specs: [["OGC CityGML", "https://www.ogc.org/standards/citygml/"]], uses: ["xml", "crs"], crates: ["birdokulo-map-prep"] },
     { id: "terrain", name: "Terrain model", kind: "format", text: "The height of the ground on a regular grid, stored as an image whose pixels are metres.", specs: [["OGC GeoTIFF", "https://www.ogc.org/standards/geotiff/"]], uses: ["crs"], crates: ["birdokulo-map-prep"] },
     { id: "crs", name: "Coordinates", kind: "mechanism", text: "The earth is round, maps are flat. Each country measures in a system of its own, and they have to be converted exactly.", how: "From UTM to the WGS 84 of GPS, and to Web Mercator for the screen.", specs: [["EPSG 25833", "https://epsg.io/25833"], ["EPSG 4326", "https://epsg.io/4326"]], crates: ["birdokulo-sources"] },
@@ -125,9 +125,9 @@ STACK.project({
 ]);
 
 STACK.project({
-  id: "verkodo", name: "verkodo", claim: "knowledge, checked by machine", status: "early 0.6", url: "https://verkodo.org", repo: "https://github.com/verkodo/verkodo",
+  id: "verkodo", name: "verkodo", claim: "knowledge, checked by machine", status: "early 0.7", url: "https://verkodo.org", repo: "https://github.com/verkodo/verkodo",
   text: "Mathematics and law written formally instead of as prose. A machine checks that it holds, and readable pages are generated from it.",
-  how: "Independent of kernoid: knowledge lives in plain files, one program checks and publishes them. No accounts, no database.",
+  how: "Needs no kernoid: knowledge lives in plain files, one program checks and publishes them. No accounts, no database. Small libraries of kernoid's kit are in it.",
   uses: ["formal-knowledge"],
 }, [
   { title: null, bricks: [
@@ -143,15 +143,15 @@ STACK.project({
     { id: "lean", name: "Lean 4", kind: "engine", text: "A proof assistant: a small core checks each step of a proof, so that nobody has to trust the author. Its library Mathlib holds much of known mathematics.", how: "verkodo writes Lean files and brings the verdict back to the line it belongs to.", specs: [["Lean", "https://lean-lang.org/doc/reference/latest/"], ["Mathlib", "https://leanprover-community.github.io/mathlib4_docs/"]], crates: ["verkodo-lean"] },
     { id: "explained-text", name: "Text that explains itself", kind: "mechanism", text: "Pages generated from the formal source. Point at a word and see its definition, then the words in that, down to the foundations.", how: "The links come from the formalisation; nobody sets them by hand.", uses: ["vk-lang", "html"], crates: ["verkodo-render"] },
     { id: "typst", name: "Typst", kind: "engine", text: "Turns text with formulas into printed pages. A modern successor to LaTeX.", how: "A path through the knowledge becomes a PDF this way.", specs: [["Typst", "https://typst.app/docs/"]], uses: ["pdf"] },
-    { id: "lsp", name: "LSP", kind: "protocol", text: "Lets any code editor ask a language for errors, explanations and the place of a definition. One server instead of a plug-in for each editor.", how: "verkodo's language server also shows Lean's verdict.", specs: [["Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"]], uses: ["json"], crates: ["verkodo-lsp", "lsp-server"] },
+    { id: "lsp", name: "LSP", kind: "protocol", text: "Lets any code editor ask a language for errors, explanations and the place of a definition. One server instead of a plug-in for each editor.", how: "verkodo's language server also shows Lean's verdict.", specs: [["Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"]], uses: ["json"], crates: ["verkodo-lsp"] },
   ] },
 ]);
-// Read on 2026-12-26 from uflosc's main branch, before its first release, and from its whitepaper 0.7.
+// Read on 2026-12-26 from uflosc's main branch and from its whitepaper 0.7; its first release, 0.1.0, on 2026-12-29.
 STACK.project({
-  id: "uflosc", name: "uflosc", claim: "your own and rented computers", status: "in development", url: "https://uflosc.org", repo: "https://github.com/uflosc/uflosc",
+  id: "uflosc", name: "uflosc", claim: "your own and rented computers", status: "early 0.1", url: "https://uflosc.org", repo: "https://github.com/uflosc/uflosc",
   text: "One way to run every machine and every cloud: your own computers, rented servers and accounts at cloud providers under one interface.",
   how: "Takes its login, its journal and its signatures from kernoid. It plans machines and networks and runs them, on a host with omaflake or as the hypervisor of a bare machine. At its beginning, and tried on few machines so far.",
-  uses: ["machines"],
+  uses: ["machines", "oci"],
 }, [
   { title: null, bricks: [
     { id: "machines", name: "Machines and clouds", kind: "concept", text: "Computers, networks and disks as one cloud, wherever they stand: under the desk, in a rack or at a provider.", how: "A designer in the browser, a command line and an API change the same description. For machines whose users trust each other; renting to strangers needs an independent review first.", uses: ["cloud-journal", "machine-agent", "vms", "private-net", "hypervisor", "cloud-adapters", "cloud-moves", "uflosc-protocol", "oidc"], crates: ["kernoid-auth"], links: [["uflosc whitepaper", "https://github.com/uflosc/whitepaper"], ["concept", "https://uflosc.dev/concept.html"]], state: "partial" },
@@ -171,12 +171,12 @@ STACK.project({
     { id: "uflosc-protocol", name: "uflosc protocol", kind: "protocol", text: "An open standard for what every cloud has: machines, images, disks, networks, firewall rules. A public test decides what may call itself compatible.", how: "Planned. A provider that speaks it needs no adapter.", uses: ["json", "http"], links: [["whitepaper, section 3.6", "https://github.com/uflosc/whitepaper/blob/main/whitepaper.md#36-an-open-protocol"]], state: "planned" },
   ] },
 ]);
-// Read on 2026-12-23 from omaflake 0.9.7.
+// Read on 2026-12-23 from omaflake 0.9.7, and what its changelog says since, up to 0.10.1, on 2026-12-29.
 STACK.project({
-  id: "omaflake", name: "omaflake", claim: "disposable virtual machines", status: "alpha 0.9", url: "https://omaflake.app", repo: "https://github.com/omaflake/omaflake",
+  id: "omaflake", name: "omaflake", claim: "disposable virtual machines", status: "alpha 0.10", url: "https://omaflake.app", repo: "https://github.com/omaflake/omaflake",
   text: "Clean NixOS and macOS machines on a Mac or a Linux computer, one click away – and thrown away just as easily.",
-  how: "Independent of kernoid, for one person's computer. uflosc can run its machines through it. The apps are native, SwiftUI on the Mac and Rust on Linux.",
-  uses: ["disposable-vms"],
+  how: "For one person's computer; it needs no kernoid, but small libraries of kernoid's kit are in it. uflosc can run its machines through it. The apps are native, SwiftUI on the Mac and Rust on Linux.",
+  uses: ["disposable-vms", "desktop"],
 }, [
   { title: null, bricks: [
     { id: "disposable-vms", name: "Disposable machines", kind: "concept", text: "A computer inside the computer, for trying, working or testing. Reset throws away what happened in it and starts over from the image.", how: "NixOS on Linux, NixOS and macOS on a Mac. A module from the catalog brings uflosc's agent into these machines.", uses: ["vm-recipes", "vm-images", "qemu", "apple-vz", "guest-agent", "json-rpc", "ssh"], crates: ["omaflake", "omaflake-vm"], links: [["omaflake.dev", "https://omaflake.dev"], ["design", "https://omaflake.dev/spec/"]] },
@@ -193,10 +193,10 @@ STACK.project({
     { id: "guest-agent", name: "Guest agent", kind: "mechanism", text: "A helper inside the machine: says when it is ready and carries the clipboard and the camera across.", how: "The camera is on only while an app in the machine uses it.", uses: ["virtio"] },
   ] },
 ]);
-// Built with the bricks, not one of them: `adopter` puts it in the row above the map. Read on 2026-12-23 from notenwart 0.1.0.
+// Built with the bricks, not one of them: `adopter` puts it in the row above the map. Read on 2026-12-29 from notenwart 0.2.0.
 STACK.project({
-  id: "notenwart", name: "notenwart", claim: "sheet music for music schools and ensembles", status: "0.1 · pilot", url: "https://notenwart.app", repo: "https://github.com/notenwart/notenwart", adopter: true,
+  id: "notenwart", name: "notenwart", claim: "sheet music for music schools and ensembles", status: "early 0.2", url: "https://notenwart.app", repo: "https://github.com/notenwart/notenwart", adopter: true,
   text: "Every player sees exactly the parts they need, on phone, tablet or music stand, online and offline. Scores are uploaded as PDF and split into parts.",
-  how: "A program for its users, not a brick of the cloud – and meant to be the first that stands on it. Today it runs on code of its own; documents from aktujo and the login from kernoid are planned.",
-  uses: ["postgres", "s3", "pdf", "oidc", "smtp", "argon2", "oci"], plans: ["documents", "identity"],
+  how: "A program for its users, not a brick of the cloud – and the first that stands on it: since 0.2, accounts and sign-in are kernoid's and the documents are aktujo's.",
+  uses: ["documents", "identity", "pdf", "postgres", "oci"],
 });

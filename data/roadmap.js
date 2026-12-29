@@ -9,8 +9,8 @@
 //   cloud[<need>] = <quarter>                                needs of cloud.js that have the `state` "partial" or "planned"
 STACK.roadmap({
   quarters: [
-    { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code and the changelogs between 22 and 28 December 2026." },
-    { id: "2027-1", label: "Q1 2027", title: "Start", text: "The first quarter of the plan. What is half done gets finished, plektaro has its first release, spezado moves onto kernoid, and uflosc's machines and networks are complete." },
+    { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code and the changelogs between 22 and 29 December 2026." },
+    { id: "2027-1", label: "Q1 2027", title: "Start", text: "The first quarter of the plan. What is half done gets finished, plektaro proves itself in everyday work, and uflosc's machines and networks are complete." },
     { id: "2027-2", label: "Q2 2027", title: "Everyday use", text: "Signed apps, push to phones, and the ways to move in from elsewhere." },
     { id: "2027-3", label: "Q3 2027", title: "One suite", text: "uflosc reaches the first provider; the authorities and banks are connected." },
     { id: "2027-4", label: "Q4 2027", title: "Technically complete", text: "Every brick of the plan is in place. No new large parts after this." },
@@ -19,8 +19,6 @@ STACK.roadmap({
   done: {
     "service-accounts": ["2027-1", "logging in with a key instead of a secret"],
     "mta-sts": ["2027-1", "publishing a policy for one's own domains"],
-    "deployments": ["2027-1", "the first release"],
-    "ci": ["2027-1", "the first release"],
     "dmarc": ["2027-2", "sending reports to other domains"],
     "sieve": ["2027-2", "editing scripts from apps and mail programs"],
     "limits": ["2027-2", "the counts still missing; an account seeing its own"],
@@ -55,12 +53,8 @@ STACK.roadmap({
     "machines": ["2027-4", "all of the planned parts"],
   },
   moves: [
-    ["notenwart", "identity", "2027-2"],
-    ["notenwart", "documents", "2027-2"],
     ["aktujo", "access", "2027-3"],
     ["aktujo", "evidence", "2027-3"],
-    ["spezado", "identity", "2027-1"],
-    ["spezado", "spaces", "2027-1"],
   ],
   cloud: {
     "EU identity wallet": "2027-4",

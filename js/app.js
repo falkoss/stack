@@ -238,8 +238,8 @@
   const chips = (ids) => h("div", { class: "bricks" }, ids.map((id) => brickButton(id)));
   const link = (label, url) => h("a", { href: url, rel: "noopener", target: "_blank" }, label);
   const KPR = { 1: "data-and-event-model", 2: "mail-data-model", 3: "accounts-logins-services", 4: "calendars-and-contacts", 5: "files", 6: "end-to-end-encryption", 8: "suite-and-building-blocks", 12: "streams", 13: "signed-events", 15: "evidence", 16: "access", 17: "search", 18: "jobs", 19: "notifications", 20: "privacy", 21: "limits", 22: "digital-credentials", 23: "federation-and-provisioning", 24: "administration-configuration-modules", 25: "stores-and-modes" };
-  // new names of crates, on crates.io only as an empty placeholder until the next release (28 December 2026): named, not linked
-  const PENDING = { kpr: [], crates: ["omaflake-client", "omaflake-vm"] };
+  // documents and crates that are not public yet: named, not linked
+  const PENDING = { kpr: [], crates: [] };
   const FIPS = { "180-4": "180-4/upd1/final", "186-5": "186-5/final", 197: "197/final", 202: "202/final", 203: "203/final", 204: "204/final" };
   function spec(s) {
     if (Array.isArray(s)) return link(s[0], s[1]);
@@ -295,7 +295,7 @@
       h("div", { class: "kicker" }, h("span", {}, q.label)),
       h("h2", {}, q.title), h("p", { class: "lead" }, q.text),
       now.at === 0 ? [
-        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro and uflosc stand on it; spezado will. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but is meant to be the first program built with them."),
+        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro, spezado and uflosc stand on it. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but the first program built with them."),
         section("how to read it",
           h("ul", { class: "legend" },
             h("li", {}, h("i", { class: "key self" }), "the brick you point at or click"),

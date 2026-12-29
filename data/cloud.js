@@ -35,14 +35,14 @@ STACK.cloud([
     { need: "Addresses and maps", by: ["geocoding", "map"], state: "partial", note: "early; Germany only" },
   ] },
   { area: "Building software", needs: [
-    { need: "Source code and reviews", by: ["forge"], state: "partial", note: "no release yet" },
-    { need: "Automatic builds", by: ["ci", "runners"], state: "partial" },
-    { need: "Approved deployments", by: ["deployments"], state: "partial" },
+    { need: "Source code and reviews", by: ["forge"], state: "partial", note: "first release; hardly tried in production yet" },
+    { need: "Automatic builds", by: ["ci", "runners"], state: "partial", note: "first release; hardly tried in production yet" },
+    { need: "Approved deployments", by: ["deployments"], state: "partial", note: "first release; hardly tried in production yet" },
     { need: "Virtual machines and networks", by: ["vms", "private-net", "hypervisor"], state: "partial", note: "tried on few machines so far", until: "those of the hosting provider" },
   ] },
   { area: "Security and law", needs: [
     { need: "End-to-end encryption", by: ["spaces", "openpgp"], state: "built" },
-    { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes, and with it aktujo; spezado not yet" },
+    { need: "Protection against quantum computers", by: ["tls", "x-wing", "hybrid-sig"], state: "partial", note: "kernoid yes, and with it the encrypted spaces of aktujo and spezado; the web servers of the others are still to be checked" },
     { need: "Evidence that lasts", by: ["evidence", "timestamps"], state: "partial" },
     { need: "Export, erasure, retention", by: ["privacy"], state: "built" },
     { need: "Independent security audit", by: [], state: "planned", note: "kernoid says so itself: none yet" },

@@ -87,7 +87,7 @@
     const by = Object.fromEntries(projects.map((p) => [p.id, p]));
     const map = h("div", { class: "map" },
       h("section", { class: "block adopters", "aria-label": "first adopter" }, h("h4", {}, "first adopter"), projects.filter((p) => p.adopter).map((p) => projectTitle(p))),
-      ["uflosc", "omaflake", "plektaro", "aktujo", "spezado"].map((id) => projectBlock(by[id])),
+      ["konversacio", "neforgeso", "uflosc", "omaflake", "plektaro", "aktujo", "spezado"].map((id) => projectBlock(by[id])),
       h("div", { class: "beside" }, projectBlock(by.birdokulo), projectBlock(by.verkodo)),
       ["kernoid", "librotenado"].map((id) => projectBlock(by[id])),
       wideSlab("framework", "framework", "How every program here is built: one core in Rust, everything else around it."),
@@ -230,7 +230,7 @@
       h("div", { class: "slabhead" }, h("h2", {}, "an open cloud for organisations"),
         h("p", {}, `What a European organisation needs to run on free software alone, and who covers it in ${quarter().label}: `,
           `${tally.built} built, ${tally.partial} being built, ${tally.planned} planned by us; ${tally.open} by free software of others${tally.none ? `, ${tally.none} still an open question` : ""}. `,
-          "We take on everything ourselves by the end of 2027, except chat, video meetings, the office editor and an AI assistant; the independent audit follows in 2028. What others make is named only if all of it is free; only Jitsi is connected to kernoid so far. The quarters are a proposal.")),
+          "We take on everything ourselves by the end of 2027, except video meetings, the office editor and an AI assistant; the independent audit follows in 2028. What others make is named only if all of it is free; only Jitsi is connected to kernoid so far. The quarters are a proposal.")),
       h("div", { class: "needs" }, areas)));
   }
 
@@ -295,7 +295,7 @@
       h("div", { class: "kicker" }, h("span", {}, q.label)),
       h("h2", {}, q.title), h("p", { class: "lead" }, q.text),
       now.at === 0 ? [
-        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro, spezado and uflosc stand on it. librotenado, birdokulo, verkodo and omaflake stand beside it, on the same foundation. notenwart, on top, is no brick but the first program built with them."),
+        h("p", { class: "how" }, "kernoid is the core. aktujo, plektaro, spezado and uflosc stand on it, and konversacio, still a concept, is to. librotenado, birdokulo, verkodo, omaflake and neforgeso stand beside it, on the same foundation. notenwart, on top, is no brick but the first program built with them."),
         section("how to read it",
           h("ul", { class: "legend" },
             h("li", {}, h("i", { class: "key self" }), "the brick you point at or click"),

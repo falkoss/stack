@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What an open cloud for organisations needs, and how far the bricks above cover it. We take on every need ourselves by
-// the end of 2027, except chat, video meetings, the office editor and an AI assistant: there `with` names
+// the end of 2027, except video meetings, the office editor and an AI assistant: there `with` names
 // free software of others, and `open` marks a need that it covers alone. It must fit our principles – a free licence and
 // everything included; where a paid edition exists, the note says so. `until` says what helps until a planned need is
 // built (its software, if any, in `with`, too); `none` means that nothing is chosen yet.
@@ -19,7 +19,7 @@ STACK.cloud([
     { need: "Files", by: ["storage"], state: "built" },
     { need: "Video meetings", by: ["modules"], with: [["Jitsi Meet", "https://jitsi.org/"]], state: "built", note: "kernoid connects it" },
     { need: "Editing office documents together", by: ["office"], with: [["Euro-Office", "https://github.com/Euro-Office/DocumentServer"], ["BetterOffice", "https://github.com/openooxml/betteroffice"]], state: "planned", note: "kernoid connects an editor of others, such as Euro-Office; a better one may establish itself, such as BetterOffice in Rust – if none does, we plan our own for 2028" },
-    { need: "Chat", by: [], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "open", note: "stays with Matrix, an open protocol with threads; at most we connect it" },
+    { need: "Chat", by: ["conversations"], with: [["Matrix", "https://matrix.org/"], ["Continuwuity", "https://continuwuity.org/"]], state: "planned", note: "konversacio, a project of our own above the protocols there are, Matrix among them", until: "a Matrix server such as Continuwuity" },
     { need: "Knowledge base", by: ["aktujo"], with: [["BookStack", "https://www.bookstackapp.com/"]], state: "planned", note: "part of aktujo, on its storage and sync", until: "BookStack" },
     { need: "Forms and surveys", by: [], with: [["LimeSurvey", "https://github.com/LimeSurvey/LimeSurvey"]], state: "planned", note: "one project of our own, together with automation", until: "LimeSurvey" },
     { need: "AI assistant", by: [], with: [["goose", "https://goose-docs.ai/"]], state: "open", note: "stays with others: there are many open ones, and they change too fast; goose is an example" },

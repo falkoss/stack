@@ -9,7 +9,7 @@
 //   cloud[<need>] = <quarter>                                needs of cloud.js that have the `state` "partial" or "planned"
 STACK.roadmap({
   quarters: [
-    { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code and the changelogs between 22 and 29 December 2026." },
+    { id: "2026-4", label: "Q4 2026", title: "Zero point", text: "What exists today: read from the code and the changelogs between 22 and 30 December 2026." },
     { id: "2027-1", label: "Q1 2027", title: "Start", text: "The first quarter of the plan. What is half done gets finished, plektaro proves itself in everyday work, and uflosc's machines and networks are complete." },
     { id: "2027-2", label: "Q2 2027", title: "Everyday use", text: "Signed apps, push to phones, and the ways to move in from elsewhere." },
     { id: "2027-3", label: "Q3 2027", title: "One suite", text: "uflosc reaches the first provider; the authorities and banks are connected." },
@@ -51,6 +51,15 @@ STACK.roadmap({
     "cloud-moves": ["2027-4", "check, plan, copy and the way back"],
     "uflosc-protocol": ["2027-4", "version 1.0, the public test and a second adapter"],
     "machines": ["2027-4", "all of the planned parts"],
+    // konversacio has no roadmap yet, and neforgeso's names no dates: both proposed on 30 December 2026
+    "contact-card": ["2027-2", "design and building"],
+    "message-adapters": ["2027-3", "the specification; then spaces and mail, and Matrix after them"],
+    "room-kinds": ["2027-4", "design and building; private rooms count only after an independent review"],
+    "voice-stage": ["2027-4", "design and building"],
+    "conversations": ["2027-4", "all of its parts, and the apps"],
+    "pledges": ["2027-3", "the network between nodes"],
+    "witness-log": ["2027-4", "design, building, and finding the witnesses"],
+    "shared-library": ["2027-4", "the network, and the pilot with ten nodes"],
   },
   moves: [
     ["aktujo", "access", "2027-3"],
@@ -74,6 +83,7 @@ STACK.roadmap({
     "Limits and quotas": "2027-2",
     "Monitoring": "2027-3",
     "Project management": "2027-4",
+    "Chat": "2027-4",
     "Knowledge base": "2027-4",
     "Forms and surveys": "2027-4",
     "Customers and sales (CRM)": "2027-4",

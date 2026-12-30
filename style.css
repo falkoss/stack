@@ -53,9 +53,10 @@ ul { list-style: none; }
 .body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
 #stage { padding: 16px 20px 32px; min-width: 0; }
 
-/* the map: programs built with the bricks on top, uflosc and omaflake lie across the top, birdokulo and verkodo stand beside, spezado with one foot on librotenado */
+/* the map: programs built with the bricks on top, konversacio, neforgeso, uflosc and omaflake lie across the top, birdokulo and verkodo stand beside, spezado with one foot on librotenado */
 .map { position: relative; display: grid; gap: 8px; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-template-areas:
   "n n n n n n n n n n n n n n n n n n n n"
+  "c c c c c c c c c c g g g g g g g g g g"
   "u u u u u u u u u u o o o o o o o o o o"
   "p p p p p a a a a a s s s s s s b b b b"
   "k k k k k k k k k k k k l l l l b b b b"
@@ -63,10 +64,10 @@ ul { list-style: none; }
   "f f f f f f f f f f f f f f f f f f f f"; }
 .block { background: var(--panel); border: 1px solid var(--line); padding: 11px; min-width: 0; }
 .adopters { grid-area: n; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 7px 11px; border-style: dashed; } .adopters h4 { font: 400 11.5px/1.4 var(--sans); color: var(--reed); } .adopters .brick.title { width: auto; margin: 0; }
-.uflosc { grid-area: u; } .omaflake { grid-area: o; }
+.konversacio { grid-area: c; } .neforgeso { grid-area: g; } .uflosc { grid-area: u; } .omaflake { grid-area: o; }
 /* flat blocks: title and concept above, the groups side by side */
-.uflosc, .omaflake { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px 14px; align-content: start; align-items: start; }
-.uflosc > *, .omaflake > * { grid-column: span 2; } .uflosc > .title, .omaflake > .title, .title + .group { grid-column: span 3; } .map > .uflosc > *, .map > .omaflake > * { margin: 0; }
+:is(.konversacio, .neforgeso, .uflosc, .omaflake) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px 14px; align-content: start; align-items: start; }
+:is(.konversacio, .neforgeso, .uflosc, .omaflake) > * { grid-column: span 2; } :is(.konversacio, .neforgeso, .uflosc, .omaflake) > .title, .title + .group { grid-column: span 3; } .map > :is(.konversacio, .neforgeso, .uflosc, .omaflake) > * { margin: 0; }
 .plektaro { grid-area: p; } .aktujo { grid-area: a; } .spezado { grid-area: s; } .beside { grid-area: b; display: flex; flex-direction: column; gap: 8px; min-width: 0; } .verkodo { flex: 1; }
 .kernoid { grid-area: k; border-color: var(--steel); } .librotenado { grid-area: l; } .framework { grid-area: w; } .foundation { grid-area: f; }
 .brick.title { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin-bottom: 9px; padding: 3px; border-color: transparent; background: none; }
@@ -206,8 +207,8 @@ footer a { color: var(--reed); } footer a:hover { color: var(--mist); }
   .body { grid-template-columns: minmax(0, 1fr); }
   .time { grid-template-columns: 1fr; height: auto; padding: 6px 0 8px; }
   .count { display: none; }
-  .map { grid-template-columns: 1fr; grid-template-areas: "n" "u" "o" "p" "a" "s" "k" "l" "b" "w" "f"; }
-  .uflosc, .omaflake { display: block; } .map > .uflosc > * + *, .map > .omaflake > * + * { margin-top: 9px; }
+  .map { grid-template-columns: 1fr; grid-template-areas: "n" "c" "g" "u" "o" "p" "a" "s" "k" "l" "b" "w" "f"; }
+  :is(.konversacio, .neforgeso, .uflosc, .omaflake) { display: block; } .map > :is(.konversacio, .neforgeso, .uflosc, .omaflake) > * + * { margin-top: 9px; }
   #panel { position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); }
   #panel.open { position: fixed; inset: auto 0 0; top: auto; max-height: 56vh; z-index: 8; border-top: 2px solid var(--amber); }
   #panel.open .kicker { position: sticky; top: 0; background: var(--panel); padding: 8px 0; }

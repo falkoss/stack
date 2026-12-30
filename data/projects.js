@@ -193,6 +193,47 @@ STACK.project({
     { id: "guest-agent", name: "Guest agent", kind: "mechanism", text: "A helper inside the machine: says when it is ready and carries the clipboard and the camera across.", how: "The camera is on only while an app in the machine uses it.", uses: ["virtio"] },
   ] },
 ]);
+// Read on 2026-12-30 from konversacio's whitepaper 0.1 and design notes. No software yet: every brick is planned.
+STACK.project({
+  id: "konversacio", name: "konversacio", claim: "one address for every conversation", status: "concept", url: "https://konversacio.github.io/website/", repo: "https://github.com/konversacio/konversacio",
+  text: "Messages as independent as mail: one address, a server of your choice and the app you like – a common core above the protocols there are.",
+  how: "First of all an open specification that anybody may implement. The server and the apps that falkOSS builds for it are to stand on kernoid. There is nothing to install yet.",
+  uses: ["conversations"],
+}, [
+  { title: null, bricks: [
+    { id: "conversations", name: "Conversations", kind: "concept", text: "Writing and talking with anyone, whatever app or server they use, and always seeing what the way in use protects.", how: "Planned. No room falls back to a weaker way in silence.", uses: ["contact-card", "room-kinds", "message-adapters", "voice-stage"], links: [["whitepaper", "https://github.com/konversacio/whitepaper"], ["design notes", "https://github.com/konversacio/konversacio/blob/main/docs/design.md"]], state: "planned" },
+  ] },
+  { title: "Finding each other", bricks: [
+    { id: "contact-card", name: "Contact card", kind: "format", text: "A signed list of the ways to reach a person, behind an address such as name@domain. In public it shows only what the person releases.", how: "Planned. It also lets a person move to another provider: the old key signs the new address.", links: [["moving", "https://github.com/konversacio/konversacio/blob/main/docs/design.md#moving"]], state: "planned" },
+  ] },
+  { title: "Talking", bricks: [
+    { id: "room-kinds", name: "Kinds of rooms", kind: "mechanism", text: "Private, team or public: the kind decides about encryption, history and what the server knows. A letter reaches whoever has only mail.", how: "Planned. That a server does not know the members of a private room is an aim; it needs an independent review first.", links: [["private rooms", "https://github.com/konversacio/konversacio/blob/main/docs/design.md#private-rooms"]], state: "planned" },
+    { id: "voice-stage", name: "Voice and stage", kind: "mechanism", text: "A call between two, a voice channel that stays open, or a stage with a few speakers and many listeners.", how: "Planned, with open standards: a media server passes on sound and picture without being able to decrypt them.", specs: ["RFC 9605"], uses: ["room-kinds"], links: [["voice and stage", "https://github.com/konversacio/konversacio/blob/main/docs/design.md#voice-and-stage"]], state: "planned" },
+  ] },
+  { title: "Connecting", bricks: [
+    { id: "message-adapters", name: "Adapters", kind: "mechanism", text: "Translate rooms and messages into a protocol that exists, so that nobody has to give up what they have.", how: "Planned for kernoid's encrypted spaces, mail, Matrix and MIMI. The app speaks them itself, so no server has to decrypt.", specs: [["Matrix", "https://spec.matrix.org/latest/"], "draft-ietf-mimi-protocol"], uses: ["spaces", "mail"], state: "planned" },
+  ] },
+]);
+// Read on 2026-12-30 from neforgeso's main branch, before its first release.
+STACK.project({
+  id: "neforgeso", name: "neforgeso", claim: "the library that does not forget", status: "in development", url: "https://neforgeso.github.io/website/", repo: "https://github.com/neforgeso/neforgeso",
+  text: "An open library kept by volunteers all over the world, so that no single state, company or operator can switch it off.",
+  how: "Takes hashes, signatures, storage and the ZIP and XML readers from kernoid's libraries, but needs no kernoid server. A first program works on one device and a stick; there is no network and no release yet.",
+  uses: ["shared-library"],
+}, [
+  { title: null, bricks: [
+    { id: "shared-library", name: "Shared library", kind: "concept", text: "Books and documents that many keep together. The question that counts: can the library be rebuilt from what is left?", how: "Today one device keeps a catalogue with its works, copies it to a stick and repairs it from there. The network is missing.", uses: ["named-works", "catalogues", "epub-profile", "pledges", "witness-log"], links: [["design", "https://github.com/neforgeso/neforgeso/blob/main/docs/design.md"], ["roadmap", "https://github.com/neforgeso/neforgeso/blob/main/docs/roadmap.md"]], state: "partial" },
+  ] },
+  { title: "Keeping", bricks: [
+    { id: "named-works", name: "Works by fingerprint", kind: "format", text: "A work is a package that never changes, named by its own hash. So every copy can be checked, wherever it comes from.", how: "A manifest lists the files; a tree of hashes finds the damaged part of a large one.", uses: ["blob", "merkle", "sha2", "jcs"], links: [["the protocol, works", "https://github.com/neforgeso/neforgeso/blob/main/docs/protocol.md#3-works"]] },
+    { id: "epub-profile", name: "Strict EPUB", kind: "format", text: "Books in the open e-book format, in a strict form: nothing in them runs, and nothing is loaded from elsewhere.", how: "Every book is checked before it is taken in.", specs: [["EPUB 3.3", "https://www.w3.org/TR/epub-33/"]], uses: ["zip", "xml"], links: [["the profile", "https://github.com/neforgeso/neforgeso/blob/main/docs/epub.md"]] },
+  ] },
+  { title: "Choosing and trusting", bricks: [
+    { id: "catalogues", name: "Signed catalogues", kind: "format", text: "Libraries and groups choose and describe works in lists of their own. Readers decide whom they trust.", how: "The whole list is signed, not every entry, with kernoid's signed events.", uses: ["signed-events", "hybrid-sig", "jcs"], links: [["the protocol, lists", "https://github.com/neforgeso/neforgeso/blob/main/docs/protocol.md#4-lists-and-states"]] },
+    { id: "pledges", name: "Pledges", kind: "protocol", text: "A node promises to keep a shelf of works. Others check it, and replace copies that are lost.", how: "Written as a draft, not built. At least five copies of every text, in several countries.", uses: ["named-works", "catalogues"], links: [["the protocol", "https://github.com/neforgeso/neforgeso/blob/main/docs/protocol.md"]], state: "planned" },
+    { id: "witness-log", name: "Log with witnesses", kind: "mechanism", text: "A public list to which entries can only be added, for the few things that need an order. Independent witnesses see to it that everyone sees the same.", how: "Written as a draft, not built. Seven witnesses, of whom five have to sign. No coin, no mining.", uses: ["merkle", "signed-events"], state: "planned" },
+  ] },
+]);
 // Built with the bricks, not one of them: `adopter` puts it in the row above the map. Read on 2026-12-29 from notenwart 0.2.0.
 STACK.project({
   id: "notenwart", name: "notenwart", claim: "sheet music for music schools and ensembles", status: "early 0.2", url: "https://notenwart.app", repo: "https://github.com/notenwart/notenwart", adopter: true,
